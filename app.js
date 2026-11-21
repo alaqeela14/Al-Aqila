@@ -195,15 +195,15 @@ function openNewsDetails(item){
   let media = "";
   if(item.url){
     const url = esc(item.url);
-    if(/\\.(mp4|webm)(?:[?#]|$)/i.test(item.url)){
+    if(/\.(mp4|webm)(?:[?#]|$)/i.test(item.url)){
       media = `<div class="news-detail-media"><video controls playsinline preload="metadata" src="${url}"></video></div>`;
-    }else if(/\\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(item.url)){
+    }else if(/\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(item.url)){
       media = `<div class="news-detail-media"><img src="${url}" alt="${esc(item.title)}"></div>`;
     }else{
       media = `<p class="news-detail-link"><a href="${url}" target="_blank" rel="noopener">عرض الصورة أو الفيديو أو الملف</a></p>`;
     }
   }
-  $("#detailsBody").innerHTML = summary + body + media || "لا توجد تفاصيل إضافية لهذا الخبر.";
+  $("#detailsBody").innerHTML = summary + media + body || "لا توجد تفاصيل إضافية لهذا الخبر.";
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
