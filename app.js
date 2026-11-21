@@ -190,7 +190,7 @@ function openNewsDetails(item){
   if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = item.date || "أخبار المؤسسة";
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
-  const summary = item.desc ? `<div class="news-detail-summary"><strong>موجز الخبر</strong><p>${esc(item.desc).replace(/\\n/g,"<br>")}</p></div>` : "";
+  const summary = "";
   const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\\n/g,"<br>")}</p></div>` : "";
   let media = "";
   if(item.url){
