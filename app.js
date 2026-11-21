@@ -96,6 +96,7 @@ let searchTrap = null;
 let detailsTrap = null;
 let searchDebounceTimer = null;
 let isProgrammaticHash = false;
+let detailsHistoryEntry = false;
 
 /* ===== أدوات ===== */
 const $ = (s,root=document)=>root.querySelector(s);
@@ -174,6 +175,7 @@ function toggleMenu(force){
 }
 
 function openDetails(kicker, title, body){
+  if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = kicker;
   $("#detailsTitle").textContent = title;
   $("#detailsBody").textContent = body;
@@ -185,6 +187,7 @@ function openDetails(kicker, title, body){
 }
 
 function openNewsDetails(item){
+  if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = item.date || "أخبار المؤسسة";
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
   const summary = item.desc ? `<div class="news-detail-summary"><strong>موجز الخبر</strong><p>${esc(item.desc).replace(/\\n/g,"<br>")}</p></div>` : "";
@@ -208,11 +211,12 @@ function openNewsDetails(item){
   $("#detailsOk").focus();
 }
 
-function closeDetails(){
+function closeDetails(fromPopState=false){
   $("#detailsPanel").classList.remove("open");
   $("#detailsPanel").setAttribute("aria-hidden","true");
   document.body.classList.remove("no-scroll");
   if(detailsTrap){ detailsTrap(); detailsTrap = null; }
+  if(detailsHistoryEntry){ detailsHistoryEntry=false; if(!fromPopState && history.state?.newsDetailsModal) history.back(); }
 }
 
 function navigateTo(pageId, opts = {}){
@@ -686,6 +690,14 @@ window.addEventListener("hashchange", () => {
   if(hash && document.getElementById(hash) && hash !== currentPage){
     navigateTo(hash, { fromHash: true });
   }
+});
+
+/* زر الرجوع في الهاتف: إغلاق نافذة التفاصيل أولاً ثم الرجوع بين أقسام الموقع */
+window.addEventListener("popstate", (event) => {
+  if(detailsHistoryEntry){ closeDetails(true); return; }
+  const hash = location.hash.substring(1);
+  if(hash && document.getElementById(hash) && hash !== currentPage){ navigateTo(hash,{fromHash:true}); }
+  else if(!hash && currentPage !== "page-home"){ navigateTo("page-home",{fromHash:true}); }
 });
 
 async function loadManagedSiteContent(){
