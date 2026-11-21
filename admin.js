@@ -31,17 +31,24 @@
     $("#contentRows").innerHTML=records.map(x=>`<tr><td><strong>${escapeHTML(x.title)}</strong><br><small>${escapeHTML(x.summary||"")}</small></td><td>${escapeHTML(labels[x.section]||x.section)}</td><td><span class="status ${x.published?"live":"draft"}">${x.published?"منشور":"مسودة"}</span></td><td>${escapeHTML(x.item_date||new Date(x.created_at).toLocaleDateString("ar"))}</td><td><div class="actions"><button class="action-btn" data-edit="${x.id}" title="تعديل"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" data-delete="${x.id}" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join("")||'<tr><td colspan="5" class="empty-state">لا توجد مواد مطابقة.</td></tr>';
   }
   function updateEditorLabels(){
-    const isNews=$("#itemSection").value==="news";
-    $("#summaryLabel").textContent=isNews?"موجز الخبر":"نبذة مختصرة";
+    const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books";
+    $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":"نبذة مختصرة";
     $("#bodyLabel").textContent=isNews?"نص الخبر":"التفاصيل";
     $("#mediaLabel").textContent=isNews?"صورة الخبر أو الفيديو":"صورة المادة أو ملفها";
-    $("#itemSummary").placeholder=isNews?"اكتب موجزاً مختصراً عن الخبر":"اكتب وصفاً موجزاً للمادة";
+    $("#itemSummary").placeholder=isNews?"اكتب موجزاً مختصراً عن الخبر":isBook?"نبذة مختصرة عن الكتاب":"اكتب وصفاً موجزاً للمادة";
     $("#itemBody").placeholder=isNews?"اكتب نص الخبر الكامل هنا":"النص الكامل أو التفاصيل الإضافية";
+    show($("#bookFields"),isBook);show($("#itemBody").parentElement,!isBook);show($("#itemMediaFile").parentElement,!isBook);
   }
   function openEditor(item=null){
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
     $("#itemTitle").value=item?.title||"";$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
     $("#itemSummary").value=item?.summary||"";$("#itemBody").value=item?.body||"";$("#itemMedia").value=item?.media_url||"";
+    let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
+    $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
+    $("#bookCoverFile").value="";$("#bookPdfFile").value="";$("#bookWordFile").value="";
+    $("#bookCoverCurrent").innerHTML=item?.media_url?'<a href="'+escapeHTML(item.media_url)+'" target="_blank">الغلاف الحالي</a>':"";
+    $("#bookPdfCurrent").innerHTML=bookMeta.pdf?'<a href="'+escapeHTML(bookMeta.pdf)+'" target="_blank">ملف PDF الحالي</a>':"";
+    $("#bookWordCurrent").innerHTML=bookMeta.word?'<a href="'+escapeHTML(bookMeta.word)+'" target="_blank">ملف Word الحالي</a>':"";
     $("#itemMediaCurrent").innerHTML=item?.media_url?`<a href="${escapeHTML(item.media_url)}" target="_blank" rel="noopener">عرض الوسائط الحالية</a><small>يمكنك اختيار ملف جديد لاستبدالها.</small>`:"";
     $("#itemSort").value=item?.sort_order??0;$("#itemPublished").checked=!!item?.published;updateEditorLabels();
     note("#editorNotice","",false);show($("#editorModal"),true);
@@ -50,11 +57,28 @@
   async function saveItem(e){
     e.preventDefault();const id=$("#itemId").value;
     const selectedMedia=$("#itemMediaFile").files[0];
-    const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:$("#itemSummary").value.trim(),body:$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
+    const isBook=$("#itemSection").value==="books";
+    const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:isBook?$("#bookDesc").value.trim():$("#itemSummary").value.trim(),body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
     if(!payload.title){note("#editorNotice","يرجى كتابة عنوان المادة.");return;}
     const btn=$("#saveItemBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ...";
     try{
-      if(selectedMedia){
+      async function uploadToStorage(file){
+        if(!file)return "";
+        const safeName=file.name.normalize("NFKD").replace(/[^\\w.\\-ء-ي]+/g,"-").slice(-90);
+        const path=`${Date.now()}-${safeName}`;
+        const {data:uploaded,error:uploadError}=await client.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
+        if(uploadError)throw uploadError;
+        return client.storage.from("site-media").getPublicUrl(uploaded.path).data.publicUrl;
+      }
+      if(isBook){
+        note("#editorNotice","جارٍ رفع ملفات الكتاب...",false);
+        let existing={};try{existing=JSON.parse($("#itemBody").value||"{}")}catch{}
+        const meta={author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()};
+        meta.pdf=await uploadToStorage($("#bookPdfFile").files[0])||existing.pdf||"";
+        meta.word=await uploadToStorage($("#bookWordFile").files[0])||existing.word||"";
+        payload.media_url=await uploadToStorage($("#bookCoverFile").files[0])||payload.media_url||"";
+        payload.body=JSON.stringify(meta);
+      }else if(selectedMedia){
         note("#editorNotice","جارٍ رفع الصورة أو الفيديو...",false);
         const safeName=selectedMedia.name.normalize("NFKD").replace(/[^\\w.\\-ء-ي]+/g,"-").slice(-90);
         const path=`${Date.now()}-${safeName}`;
