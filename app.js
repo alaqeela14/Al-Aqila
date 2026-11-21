@@ -348,10 +348,13 @@ function renderLessonsGrid(){
 
 function renderBooks(){
   $("#booksGrid").innerHTML = DATA.books.map(item => `
-    <article class="card news-card card-hover">
-      <div class="meta"><i class="fa-solid fa-book"></i><span>المؤلفات</span></div>
+    <article class="card news-card card-hover book-card">
+      ${item.cover?'<img class="book-cover" src="'+esc(item.cover)+'" alt="غلاف '+esc(item.title)+'">':""}
+      <div class="meta"><i class="fa-solid fa-book"></i><span>${esc(item.category||"المؤلفات")}</span></div>
       <h3>${esc(item.title)}</h3>
+      ${item.author?'<p class="book-author">تأليف: '+esc(item.author)+'</p>':""}
       <p>${esc(item.desc)}</p>
+      <div class="book-actions">${item.pdf?'<a class="primary-btn" href="'+esc(item.pdf)+'" target="_blank" rel="noopener">قراءة / تحميل PDF</a>':""}${item.word?'<a class="secondary-btn" href="'+esc(item.word)+'" target="_blank" rel="noopener">تحميل Word</a>':""}</div>
     </article>
   `).join("");
 }
@@ -714,7 +717,7 @@ async function loadManagedSiteContent(){
     const grouped = {};
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
-    if(grouped.books?.length) DATA.books = grouped.books.map(x=>({title:x.title,desc:x.summary||x.body||"",url:x.media_url||""}));
+    if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
     if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",url:x.media_url||""}));
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
