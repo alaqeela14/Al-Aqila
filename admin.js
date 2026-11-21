@@ -64,7 +64,7 @@
     try{
       async function uploadToStorage(file){
         if(!file)return "";
-        const safeName=file.name.normalize("NFKD").replace(/[^\\w.\\-ء-ي]+/g,"-").slice(-90);
+        const safeName=file.name.normalize("NFKD").replace(/[^\w.\-ء-ي]+/g,"-").slice(-90);
         const path=`${Date.now()}-${safeName}`;
         const {data:uploaded,error:uploadError}=await client.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
         if(uploadError)throw uploadError;
@@ -80,7 +80,7 @@
         payload.body=JSON.stringify(meta);
       }else if(selectedMedia){
         note("#editorNotice","جارٍ رفع الصورة أو الفيديو...",false);
-        const safeName=selectedMedia.name.normalize("NFKD").replace(/[^\\w.\\-ء-ي]+/g,"-").slice(-90);
+        const safeName=selectedMedia.name.normalize("NFKD").replace(/[^\w.\-ء-ي]+/g,"-").slice(-90);
         const path=`${Date.now()}-${safeName}`;
         const {data:uploaded,error:uploadError}=await client.storage.from("site-media").upload(path,selectedMedia,{upsert:false,contentType:selectedMedia.type});
         if(uploadError)throw uploadError;
