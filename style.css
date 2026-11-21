@@ -1090,3 +1090,12 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
 .news-detail-media{margin:16px 0;text-align:center}
 .news-detail-media img,.news-detail-media video{display:block;width:100%;max-height:480px;object-fit:contain;border-radius:12px;background:#111}
 .news-detail-link a{color:var(--green-800,#1a4d36);font-weight:700;text-decoration:underline}
+
+/* تحسين نافذة تفاصيل الخبر على الهواتف: ارتفاع محدود وتمرير داخلي */
+.details-panel{padding:10px!important;align-items:center!important}
+.details-dialog{width:min(620px,100%)!important;max-height:90vh!important;max-height:90dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:18px!important}
+.details-head{position:sticky!important;top:-18px!important;background:#fff!important;padding:8px 0!important;z-index:2!important}
+.details-dialog h2{font-size:clamp(20px,5vw,28px)!important;line-height:1.5!important;margin:8px 0!important}
+.details-body{font-size:14px!important;line-height:1.9!important;overflow-wrap:anywhere!important}
+.details-dialog .details-close-btn{position:sticky!important;bottom:0!important;display:block!important;width:100%!important;background:var(--green-900,#143a29)!important;color:#fff!important;padding:12px!important;border-radius:10px!important;margin-top:16px!important;z-index:2!important}
+@media(max-width:680px){.details-dialog{max-height:92vh!important;max-height:92dvh!important;padding:14px!important;border-radius:14px!important}.details-head{top:-14px!important}}
