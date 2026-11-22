@@ -1136,3 +1136,20 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
  .social-strip .header-socials{gap:5px}
  .social-strip .header-socials a{width:20px;height:20px;flex-basis:20px;font-size:9px}
 }
+
+/* ===== سلسلة فكرة وعبرة ===== */
+.fikra-player-wrap{max-width:900px;margin:0 auto 24px}
+.fikra-player{position:relative;width:100%;aspect-ratio:16/9;background:#07150e;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.fikra-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fikra-now{padding:12px 4px 4px}
+.fikra-now span{font-size:11px;color:var(--muted)}
+.fikra-now h3{font-size:18px;color:var(--green-950);margin-top:2px}
+.fikra-list-head{align-items:center;margin-top:24px}
+.fikra-count{font-size:11px;color:var(--green-800);background:var(--gold-soft);padding:5px 10px;border-radius:30px;white-space:nowrap}
+.fikra-episodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fikra-episode{display:flex;align-items:center;gap:10px;text-align:right;border:1px solid var(--line);background:#fbfcf9;border-radius:12px;padding:10px 12px;color:var(--green-950);transition:var(--transition);min-width:0}
+.fikra-episode:hover,.fikra-episode.active{border-color:var(--gold);background:var(--gold-soft)}
+.fikra-number{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:var(--green-950);color:var(--gold-2);font-size:12px;font-weight:800}
+.fikra-title{font-size:12px;font-weight:700;flex:1}
+.fikra-episode>i{font-size:11px;color:var(--gold)}
+@media(max-width:680px){.fikra-episodes{grid-template-columns:1fr}.fikra-now h3{font-size:15px}}
