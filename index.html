@@ -487,7 +487,26 @@
           <div class="choice-grid">
             <button class="choice" type="button" data-target="page-lectures"><div class="choice-icon"><i class="fa-solid fa-microphone"></i></div><h3>المحاضرات</h3><p>البحث بحسب السلسلة أو الموضوع</p></button>
             <button class="choice" type="button" data-target="page-lessons-main"><div class="choice-icon"><i class="fa-solid fa-graduation-cap"></i></div><h3>الدروس</h3><p>قائمة قابلة للتوسعة لأرقام الدروس</p></button>
+            <button class="choice" type="button" data-target="page-fikra-series"><div class="choice-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>فكرة وعبرة</h3><p>21 حلقة مرئية في الفكر والوعي وبناء المجتمع</p></button>
+
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- سلسلة فكرة وعبرة -->
+    <section id="page-fikra-series" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-visuals"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى قسم المرئيات</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-lightbulb"></i><span>سلسلة فكرة وعبرة</span></h2><div class="section-subtitle">21 حلقة في الفكر والوعي والعمل وبناء المجتمع</div></div></div>
+          <div class="fikra-player-wrap">
+            <div class="fikra-player"><iframe id="fikraVideo" src="https://www.youtube-nocookie.com/embed/txaEtDZ9p98?rel=0" title="فكرة وعبرة - الزهد والرقابة ضمان الحكم" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="fikra-now"><span>الحلقة المختارة</span><h3 id="fikraNowTitle">1. الزهد والرقابة ضمان الحكم</h3></div>
+          </div>
+          <div class="section-head fikra-list-head"><div><h3 class="section-title"><i class="fa-solid fa-list-ol"></i><span>قائمة الحلقات</span></h3><div class="section-subtitle">اختر عنوان الحلقة لتشغيلها</div></div><span class="fikra-count">21 حلقة</span></div>
+          <div class="fikra-episodes" id="fikraEpisodes"></div>
         </div>
       </div>
     </section>
