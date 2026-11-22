@@ -71,6 +71,116 @@ const DATA = {
   ]
 };
 
+
+
+const FIKRA_EPISODES = [
+  {
+    "title": "الزهد والرقابة ضمان الحكم",
+    "id": "txaEtDZ9p98",
+    "number": 1
+  },
+  {
+    "title": "العمل أولاً قبل الشعار",
+    "id": "TGqjj43FjO4",
+    "number": 2
+  },
+  {
+    "title": "مكافحة البطالة",
+    "id": "gWnOm2xV4EA",
+    "number": 3
+  },
+  {
+    "title": "الشباب وطلب العلم",
+    "id": "elYGlVYvTFM",
+    "number": 4
+  },
+  {
+    "title": "لماذا تأخر العالم الإسلامي؟",
+    "id": "RF1NF-_Hsnw",
+    "number": 5
+  },
+  {
+    "title": "أسباب النزاع وطرق العلاج",
+    "id": "bD_Z23rF9bU",
+    "number": 6
+  },
+  {
+    "title": "الشورى",
+    "id": "nU0QOweVVFs",
+    "number": 7
+  },
+  {
+    "title": "الوعي السياسي",
+    "id": "C5DAqitZHy0",
+    "number": 8
+  },
+  {
+    "title": "اللاهدفية",
+    "id": "nlpxhVuBThc",
+    "number": 9
+  },
+  {
+    "title": "الكلام اللغو",
+    "id": "nXO3oKrdswk",
+    "number": 10
+  },
+  {
+    "title": "هدر الفرص",
+    "id": "axuBp8DDwpE",
+    "number": 11
+  },
+  {
+    "title": "الكسل",
+    "id": "Zt9tsG8gz0g",
+    "number": 12
+  },
+  {
+    "title": "اليقظة الكاملة",
+    "id": "x4Lh-rDxNcM",
+    "number": 13
+  },
+  {
+    "title": "تجنب التوافه",
+    "id": "8icdZp8Pm4E",
+    "number": 14
+  },
+  {
+    "title": "ممارسة التفكير بحرية",
+    "id": "UOkuncgPGKE",
+    "number": 15
+  },
+  {
+    "title": "ثالوث التأخر",
+    "id": "PwPHQwOveLA",
+    "number": 16
+  },
+  {
+    "title": "تربية القيادات",
+    "id": "6cbMqmuIbzk",
+    "number": 17
+  },
+  {
+    "title": "العامل الكامل",
+    "id": "wwLVsAYk79E",
+    "number": 18
+  },
+  {
+    "title": "الكتابة والتأليف",
+    "id": "oYolEzhsewE",
+    "number": 19
+  },
+  {
+    "title": "ترويض النفس",
+    "id": "1yrS4RFUS7c",
+    "number": 20
+  },
+  {
+    "title": "المجتمع والطغيان",
+    "id": "mdeUrd6ZvP8",
+    "number": 21
+  }
+];
+
 const SURAH_NAMES_AR = [
   "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
   "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
@@ -158,6 +268,7 @@ const navFamily = {
   "page-mishkat": "page-mishkat",
   "page-fatwa": "page-fatwa",
   "page-visuals": "page-visuals",
+  "page-fikra-series": "page-visuals",
   "page-wasaya": "page-wasaya",
   "page-cultural-projects": "page-cultural-projects",
   "page-charity-projects": "page-charity-projects",
@@ -319,6 +430,30 @@ function renderTafsirSeries(){
       <i class="fa-solid ${esc(item.icon)}"></i><span>${esc(item.title)}</span>
     </button>
   `).join("");
+}
+
+
+function renderFikraSeries(){
+  const list = document.getElementById("fikraEpisodes");
+  if(!list) return;
+  list.innerHTML = FIKRA_EPISODES.map(item => `
+    <button class="fikra-episode${item.number === 1 ? " active" : ""}" type="button" data-fikra-index="${item.number - 1}" aria-pressed="${item.number === 1 ? "true" : "false"}">
+      <span class="fikra-number">${item.number}</span><span class="fikra-title">${esc(item.title)}</span><i class="fa-solid fa-play"></i>
+    </button>
+  `).join("");
+}
+function playFikraEpisode(index){
+  const item = FIKRA_EPISODES[index];
+  if(!item) return;
+  const frame = document.getElementById("fikraVideo");
+  const title = document.getElementById("fikraNowTitle");
+  if(frame){ frame.src = "https://www.youtube-nocookie.com/embed/" + item.id + "?autoplay=1&rel=0"; frame.title = "فكرة وعبرة - " + item.title; }
+  if(title) title.textContent = item.number + ". " + item.title;
+  document.querySelectorAll("[data-fikra-index]").forEach(button => {
+    const active = Number(button.dataset.fikraIndex) === index;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function renderTopics(){
@@ -513,6 +648,9 @@ document.addEventListener("click", e => {
   const back = e.target.closest("[data-back]");
   if(back){ navigateTo(back.dataset.back); return; }
 
+  const fikraButton = e.target.closest("[data-fikra-index]");
+  if(fikraButton){ playFikraEpisode(Number(fikraButton.dataset.fikraIndex)); return; }
+
   const latestDot = e.target.closest("[data-latest]");
   if(latestDot){
     latestIndex = Number(latestDot.dataset.latest);
@@ -669,6 +807,7 @@ function initToTop(){
 function init(){
   renderHome();
   renderTafsirSeries();
+  renderFikraSeries();
   renderTopics();
   renderBooks();
   renderLibrary();
