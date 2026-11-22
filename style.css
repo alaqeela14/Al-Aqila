@@ -1099,3 +1099,15 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
 .details-body{font-size:14px!important;line-height:1.9!important;overflow-wrap:anywhere!important}
 .details-dialog .details-close-btn{position:sticky!important;bottom:0!important;display:block!important;width:100%!important;background:var(--green-900,#143a29)!important;color:#fff!important;padding:12px!important;border-radius:10px!important;margin-top:16px!important;z-index:2!important}
 @media(max-width:680px){.details-dialog{max-height:92vh!important;max-height:92dvh!important;padding:14px!important;border-radius:14px!important}.details-head{top:-14px!important}}
+
+
+/* روابط التواصل في رأس الموقع القديم */
+.header-actions-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:9px;min-width:0}
+.header-socials{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.header-socials a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#ead8a6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);font-size:16px;transition:var(--transition)}
+.header-socials a:hover{color:var(--gold-2);border-color:var(--gold);background:rgba(255,255,255,.12);transform:translateY(-2px)}
+@media(max-width:680px){
+ .header-actions-wrap{gap:7px}
+ .header-socials{gap:5px;flex-wrap:nowrap}
+ .header-socials a{width:29px;height:29px;font-size:14px}
+}
