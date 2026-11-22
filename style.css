@@ -1111,3 +1111,17 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
  .header-socials{gap:5px;flex-wrap:nowrap}
  .header-socials a{width:29px;height:29px;font-size:14px}
 }
+
+
+/* نقل أيقونات التواصل إلى أسفل الترويسة وتصغيرها */
+.header-actions-wrap{display:block}
+.header-socials{display:none}
+.social-strip{display:flex;justify-content:center;align-items:center;padding:7px 12px;background:var(--green-900,#173d2c);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(201,162,39,.18)}
+.social-strip .header-socials{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.social-strip .header-socials a{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;color:#ead8a6;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);font-size:12px;transition:var(--transition)}
+.social-strip .header-socials a:hover{color:var(--gold-2);border-color:var(--gold);background:rgba(255,255,255,.12)}
+@media(max-width:680px){
+ .social-strip{padding:5px 10px}
+ .social-strip .header-socials{gap:7px}
+ .social-strip .header-socials a{width:25px;height:25px;flex-basis:25px;font-size:11px}
+}
