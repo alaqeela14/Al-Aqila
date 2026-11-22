@@ -181,6 +181,260 @@ const FIKRA_EPISODES = [
   }
 ];
 
+const OPPORTUNITIES_EPISODES = [
+  {
+    "title": "فرصة العمر",
+    "id": "H2CF2lcTWW0",
+    "number": 1
+  },
+  {
+    "title": "قيمة الوقت",
+    "id": "rRHbrZOOzEw",
+    "number": 2
+  },
+  {
+    "title": "استثمار العمر",
+    "id": "n-vJyaDIVXs",
+    "number": 3
+  },
+  {
+    "title": "آثار أعمال الخير",
+    "id": "U-b1wGo93e8",
+    "number": 4
+  },
+  {
+    "title": "التسويف وطول الأمل (1)",
+    "id": "0KezdBFlQ58",
+    "number": 5
+  },
+  {
+    "title": "التسويف وطول الأمل (2)",
+    "id": "b41mmp6kq2M",
+    "number": 6
+  },
+  {
+    "title": "أسباب طول الأمل",
+    "id": "WXeKLu_LNhA",
+    "number": 7
+  },
+  {
+    "title": "اغتنم خمساً قبل خمس",
+    "id": "3b3kjGtJ7rs",
+    "number": 8
+  },
+  {
+    "title": "منهج أهل البيت (عليهم السلام) في اغتنام الفرص",
+    "id": "zlj_edh3zIk",
+    "number": 9
+  },
+  {
+    "title": "اللحظات الأخيرة",
+    "id": "H38ph6dbSd0",
+    "number": 10
+  },
+  {
+    "title": "قصص من اغتنام الفرص (1)",
+    "id": "JAUkj6ZSLmg",
+    "number": 11
+  },
+  {
+    "title": "قصص من اغتنام الفرص (2)",
+    "id": "onF9ptuUugY",
+    "number": 12
+  },
+  {
+    "title": "قصص من اغتنام الفرص (3)",
+    "id": "15C192KJUpA",
+    "number": 13
+  },
+  {
+    "title": "قصص من اغتنام الفرص (4)",
+    "id": "RToXbH8BIyo",
+    "number": 14
+  },
+  {
+    "title": "اغتنام الفرص في العمل",
+    "id": "E4v38SlVkZE",
+    "number": 15
+  },
+  {
+    "title": "قصة الشهيد الأول واغتنام الفرص",
+    "id": "HxPikWp1mXI",
+    "number": 16
+  },
+  {
+    "title": "العلامة الحلّي واغتنام الفرص",
+    "id": "EUxs0Axicuw",
+    "number": 17
+  },
+  {
+    "title": "المجدد الشيرازي وبناء مدرسة الإمام الرضا عليه السلام",
+    "id": "L2NCJFc18ho",
+    "number": 18
+  },
+  {
+    "title": "ساعات العمر يوم القيامة",
+    "id": "KARoZDS3VuI",
+    "number": 19
+  },
+  {
+    "title": "تطبيقات عملية لاغتنام الفرص",
+    "id": "v0fOMjD2_TA",
+    "number": 20
+  }
+];
+
+const SCHOOL_LIFE_EPISODES = [
+  {
+    "title": "كنوز التجارب",
+    "id": "Gqf85OP_m7A",
+    "number": 1
+  },
+  {
+    "title": "المغبون والمحروم",
+    "id": "5siwhao0scw",
+    "number": 2
+  },
+  {
+    "title": "هل تريد النجاح الحقيقي؟",
+    "id": "b7SqQbIZ6kc",
+    "number": 3
+  },
+  {
+    "title": "كيف يبدأ العد التنازلي في الإنسان؟",
+    "id": "X3UxLNQZtLw",
+    "number": 4
+  },
+  {
+    "title": "التكامل والاستفادة من الحياة",
+    "id": "z4FqZGjwY-c",
+    "number": 5
+  },
+  {
+    "title": "سر النجاح في التجارة",
+    "id": "m-J0BFWntkA",
+    "number": 6
+  },
+  {
+    "title": "التجربة وصناعة العقل الإنساني",
+    "id": "PuLDt6ZnjOk",
+    "number": 7
+  },
+  {
+    "title": "كيف نتعامل مع فتن الشهوة والجمال؟",
+    "id": "rVUMvygSKVc",
+    "number": 8
+  },
+  {
+    "title": "المقدمات والنتائج",
+    "id": "vzrNjKHpabU",
+    "number": 9
+  },
+  {
+    "title": "بين التجربة والمجازفة",
+    "id": "2aMQOzT60Kc",
+    "number": 10
+  },
+  {
+    "title": "الاستفادة من تجارب الآخرين",
+    "id": "UAm43RKkRSE",
+    "number": 11
+  }
+];
+
+const ISLAMIC_VIRTUE_EPISODES = [
+  {
+    "title": "الدوائر الثلاثة للأخلاق",
+    "id": "3niaz9E6u88",
+    "number": 1
+  },
+  {
+    "title": "الروح والبدن",
+    "id": "9vOpv_E_23c",
+    "number": 2
+  },
+  {
+    "title": "الفضيلة والرذيلة",
+    "id": "spXwGwK-aPg",
+    "number": 3
+  },
+  {
+    "title": "الرذيلة تحجب (1)",
+    "id": "vsOjptS9Of0",
+    "number": 4
+  },
+  {
+    "title": "الرذيلة تحجب (2)",
+    "id": "uyKhuX2-VAI",
+    "number": 5
+  },
+  {
+    "title": "دنيا وآخرة",
+    "id": "357uWPQNt5Y",
+    "number": 6
+  },
+  {
+    "title": "العلم والجهل (1)",
+    "id": "510S0EaDNQw",
+    "number": 7
+  },
+  {
+    "title": "العلم والجهل (2)",
+    "id": "3af6q-iBZfA",
+    "number": 8
+  },
+  {
+    "title": "العلم والجهل (3)",
+    "id": "qHMq59CtM5k",
+    "number": 9
+  },
+  {
+    "title": "العلم والجهل (4)",
+    "id": "0nGTfbq-LoM",
+    "number": 10
+  },
+  {
+    "title": "بين الفضيلة والرذيلة",
+    "id": "yyTAkZpQRPk",
+    "number": 11
+  },
+  {
+    "title": "العلم بين الفضيلة والرذيلة",
+    "id": "hKXi5xx76LI",
+    "number": 12
+  },
+  {
+    "title": "العلم يهتف بالعمل",
+    "id": "RV_uRQk4Fy8",
+    "number": 13
+  },
+  {
+    "title": "صفات العلم والعلماء",
+    "id": "w2Y236b-nwo",
+    "number": 14
+  },
+  {
+    "title": "المكر والخديعة",
+    "id": "lxBaAz4H4tQ",
+    "number": 15
+  },
+  {
+    "title": "الشك واليقين",
+    "id": "GdZgG45gtNU",
+    "number": 16
+  },
+  {
+    "title": "الخواطر والأفكار",
+    "id": "60u4QHLQYy4",
+    "number": 17
+  },
+  {
+    "title": "الوسوسة وعلاجها",
+    "id": "-lhmQEC7fXE",
+    "number": 18
+  }
+];
+
 const SURAH_NAMES_AR = [
   "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
   "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
@@ -269,6 +523,9 @@ const navFamily = {
   "page-fatwa": "page-fatwa",
   "page-visuals": "page-visuals",
   "page-fikra-series": "page-visuals",
+  "page-opportunities": "page-visuals",
+  "page-school-life": "page-visuals",
+  "page-islamic-virtue": "page-visuals",
   "page-wasaya": "page-wasaya",
   "page-cultural-projects": "page-cultural-projects",
   "page-charity-projects": "page-charity-projects",
@@ -453,6 +710,56 @@ function playFikraEpisode(index){
     const active = Number(button.dataset.fikraIndex) === index;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function renderOpportunities(){
+  const list = document.getElementById("opportunitiesEpisodes");
+  if(!list) return;
+  list.innerHTML = OPPORTUNITIES_EPISODES.map(item => `
+    <button class="fikra-episode${item.number === 1 ? " active" : ""}" type="button" data-playlist="opportunities" data-playlist-index="${item.number - 1}" aria-pressed="${item.number === 1 ? "true" : "false"}">
+      <span class="fikra-number">${item.number}</span><span class="fikra-title">${esc(item.title)}</span><i class="fa-solid fa-play"></i>
+    </button>
+  `).join("");
+}
+
+function renderSchoolLife(){
+  const list = document.getElementById("school-lifeEpisodes");
+  if(!list) return;
+  list.innerHTML = SCHOOL_LIFE_EPISODES.map(item => `
+    <button class="fikra-episode${item.number === 1 ? " active" : ""}" type="button" data-playlist="school-life" data-playlist-index="${item.number - 1}" aria-pressed="${item.number === 1 ? "true" : "false"}">
+      <span class="fikra-number">${item.number}</span><span class="fikra-title">${esc(item.title)}</span><i class="fa-solid fa-play"></i>
+    </button>
+  `).join("");
+}
+
+function renderIslamicVirtue(){
+  const list = document.getElementById("islamic-virtueEpisodes");
+  if(!list) return;
+  list.innerHTML = ISLAMIC_VIRTUE_EPISODES.map(item => `
+    <button class="fikra-episode${item.number === 1 ? " active" : ""}" type="button" data-playlist="islamic-virtue" data-playlist-index="${item.number - 1}" aria-pressed="${item.number === 1 ? "true" : "false"}">
+      <span class="fikra-number">${item.number}</span><span class="fikra-title">${esc(item.title)}</span><i class="fa-solid fa-play"></i>
+    </button>
+  `).join("");
+}
+
+
+function playPlaylistEpisode(key,index){
+  const playlists = {
+    "opportunities": OPPORTUNITIES_EPISODES,
+    "school-life": SCHOOL_LIFE_EPISODES,
+    "islamic-virtue": ISLAMIC_VIRTUE_EPISODES
+  };
+  const item = playlists[key]?.[index];
+  if(!item) return;
+  const frame = document.getElementById(key + "Video");
+  const title = document.getElementById(key + "NowTitle");
+  if(frame){ frame.src = "https://www.youtube-nocookie.com/embed/" + item.id + "?autoplay=1&rel=0"; frame.title = key + " - " + item.title; }
+  if(title) title.textContent = item.number + ". " + item.title;
+  document.querySelectorAll('[data-playlist="' + key + '"]').forEach(button => {
+    const active = Number(button.dataset.playlistIndex) === index;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
   });
 }
 
@@ -648,6 +955,9 @@ document.addEventListener("click", e => {
   const back = e.target.closest("[data-back]");
   if(back){ navigateTo(back.dataset.back); return; }
 
+  const playlistButton = e.target.closest("[data-playlist-index]");
+  if(playlistButton){ playPlaylistEpisode(playlistButton.dataset.playlist,Number(playlistButton.dataset.playlistIndex)); return; }
+
   const fikraButton = e.target.closest("[data-fikra-index]");
   if(fikraButton){ playFikraEpisode(Number(fikraButton.dataset.fikraIndex)); return; }
 
@@ -808,6 +1118,9 @@ function init(){
   renderHome();
   renderTafsirSeries();
   renderFikraSeries();
+  renderOpportunities();
+  renderSchoolLife();
+  renderIslamicVirtue();
   renderTopics();
   renderBooks();
   renderLibrary();
