@@ -1125,3 +1125,14 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
  .social-strip .header-socials{gap:7px}
  .social-strip .header-socials a{width:25px;height:25px;flex-basis:25px;font-size:11px}
 }
+
+
+/* محاذاة شريط التواصل إلى اليسار وتصغير الأيقونات */
+.social-strip{direction:ltr;justify-content:flex-start;padding:5px 18px}
+.social-strip .header-socials{justify-content:flex-start;gap:6px}
+.social-strip .header-socials a{width:22px;height:22px;flex:0 0 22px;font-size:10px}
+@media(max-width:680px){
+ .social-strip{justify-content:flex-start;padding:4px 12px}
+ .social-strip .header-socials{gap:5px}
+ .social-strip .header-socials a{width:20px;height:20px;flex-basis:20px;font-size:9px}
+}
