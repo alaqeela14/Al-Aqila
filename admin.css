@@ -26,3 +26,6 @@
 
 /* مساحة كتابة موسعة لنصوص المواد والاقتباسات الطويلة */
 #itemTitle{min-height:112px;resize:vertical;line-height:1.9}
+
+/* إدارة قائمة الموقع */
+#navigationView .panel-card{margin-bottom:16px}#navigationView .form-grid{align-items:end}#navigationView .table-wrap{overflow-x:auto}#navigationView table{min-width:680px}#navigationView .actions{justify-content:center}
