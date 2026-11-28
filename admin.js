@@ -57,6 +57,7 @@
     if(!title){note("#navNotice","يرجى كتابة اسم القسم.");return;}
     if(parent&&!target){note("#navNotice","اختر صفحة للقسم الفرعي حتى يتمكن الزائر من فتحه.");return;}
     if(id&&parent===id){note("#navNotice","لا يمكن جعل القسم أباً لنفسه.");return;}
+    if(id&&parent&&navigationItems.some(x=>x.parent_id===id)){note("#navNotice","لا يمكن تحويل قسم رئيسي يحتوي على أقسام فرعية إلى قسم فرعي.");return;}
     const payload={title,parent_id:parent,target,sort_order:Number($("#navSort").value)||0,is_visible:$("#navVisible").checked};
     const btn=$("#saveNavBtn");btn.disabled=true;
     try{
