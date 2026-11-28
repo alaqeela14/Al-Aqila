@@ -29,3 +29,5 @@
 
 /* إدارة قائمة الموقع */
 #navigationView .panel-card{margin-bottom:16px}#navigationView .form-grid{align-items:end}#navigationView .table-wrap{overflow-x:auto}#navigationView table{min-width:680px}#navigationView .actions{justify-content:center}
+
+#navigationView .action-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 9px}#navigationView .action-btn span{font-size:12px}
