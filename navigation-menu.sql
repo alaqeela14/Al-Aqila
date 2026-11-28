@@ -26,4 +26,8 @@ create policy "admins_delete_navigation" on public.navigation_items for delete t
 insert into public.navigation_items(title,target,sort_order,is_visible)
 select v.title,v.target,v.sort_order,true from (values
  ('الرئيسية','page-home',0),('تفسير القرآن الكريم','page-tafsir',10),('نور الأسبوع','page-noor-week',20),('أدعية وزيارات','page-duas',30),('الدروس والمحاضرات','page-lectures',40),('أخبار ونشاطات','page-news',50),('بحوث ومقالات','page-articles',60),('مكتبة المؤسسة','page-books',70),('استفتاء','page-fatwa',80),('قسم المرئيات','page-visuals',90),('قسم الصوتيات','page-audios',100),('وصايا','page-wasaya',110),('المشاريع الثقافية','page-cultural-projects',120),('المشاريع الخيرية','page-charity-projects',130),('الأرشيف','page-archive',140),('عن المؤسسة','page-about',150),('تواصل معنا','page-contact',160),('مواقع مفيدة','page-useful',170)
-) as v(title,target,sort_order) where not exists (select 1 from public.navigation_items);
+) as v(title,target,sort_order)
+where not exists (
+  select 1 from public.navigation_items n
+  where n.parent_id is null and n.target = v.target
+);
