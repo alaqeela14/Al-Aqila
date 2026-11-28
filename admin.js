@@ -23,7 +23,7 @@
     return data;
   }
 
-  const pageNames={"page-home":"الرئيسية","page-tafsir":"تفسير القرآن الكريم","page-noor-week":"نور الأسبوع","page-duas":"أدعية وزيارات","page-lectures":"الدروس والمحاضرات","page-news":"أخبار ونشاطات","page-articles":"بحوث ومقالات","page-books":"مكتبة المؤسسة","page-fatwa":"استفتاء","page-visuals":"قسم المرئيات","page-audios":"قسم الصوتيات","page-wasaya":"وصايا","page-cultural-projects":"المشاريع الثقافية","page-charity-projects":"المشاريع الخيرية","page-archive":"الأرشيف","page-about":"عن المؤسسة","page-contact":"تواصل معنا","page-useful":"مواقع مفيدة"};
+  const pageNames={"page-home":"الرئيسية","page-tafsir":"تفسير القرآن الكريم","page-noor-week":"نور الأسبوع","page-duas":"أدعية وزيارات","page-lectures":"الدروس والمحاضرات","page-news":"أخبار ونشاطات","page-articles":"بحوث ومقالات","page-books":"مكتبة المؤسسة","page-fatwa":"استفتاء","page-visuals":"قسم المرئيات","page-audios":"قسم الصوتيات","page-wasaya":"وصايا","page-cultural-projects":"المشاريع الثقافية","page-charity-projects":"المشاريع الخيرية","page-archive":"الأرشيف","page-about":"عن المؤسسة","page-contact":"تواصل معنا","page-useful":"مواقع مفيدة","page-tafsir-series":"سلسلة تفسير القرآن","page-taqreeb":"تقريب القرآن","page-surahs":"السور","page-lectures-list":"قائمة المحاضرات","page-lessons-main":"الدروس","page-lessons-grid":"مواد الدروس","page-fikra-series":"سلسلة نحو التغيير","page-opportunities":"الفرص","page-school-life":"الحياة المدرسية","page-islamic-virtue":"الفضائل الإسلامية"};
   async function loadNavigation(){
     const {data,error}=await client.from("navigation_items").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
     if(error)throw error;
@@ -37,7 +37,7 @@
     const rows=[...navigationItems].sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
     $("#navigationRows").innerHTML=rows.map(x=>{
       const parent=navigationItems.find(p=>p.id===x.parent_id);
-      return '<tr><td><strong>'+(parent?'↳ ':'')+escapeHTML(x.title)+'</strong></td><td>'+(parent?'فرعي':'رئيسي')+'</td><td>'+escapeHTML(pageNames[x.target]||"قائمة منسدلة")+'</td><td>'+Number(x.sort_order||0)+'</td><td><span class="status '+(x.is_visible?'live':'draft')+'">'+(x.is_visible?'ظاهر':'مخفي')+'</span></td><td><div class="actions"><button class="action-btn" data-nav-edit="'+x.id+'" title="تعديل"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" data-nav-delete="'+x.id+'" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>';
+      return '<tr><td><strong>'+(parent?'↳ ':'')+escapeHTML(x.title)+'</strong></td><td>'+(parent?'فرعي':'رئيسي')+'</td><td>'+escapeHTML(pageNames[x.target]||"قائمة منسدلة")+'</td><td>'+Number(x.sort_order||0)+'</td><td><span class="status '+(x.is_visible?'live':'draft')+'">'+(x.is_visible?'ظاهر':'مخفي')+'</span></td><td><div class="actions"><button class="action-btn" data-nav-edit="'+x.id+'" title="تعديل كامل"><i class="fa-solid fa-pen"></i><span>تعديل</span></button><button class="action-btn delete" data-nav-delete="'+x.id+'" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>';
     }).join("")||'<tr><td colspan="6" class="empty-state">لا توجد أقسام في القائمة بعد.</td></tr>';
   }
   function resetNavigationForm(){
