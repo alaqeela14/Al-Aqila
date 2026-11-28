@@ -542,16 +542,98 @@ function toggleMenu(force){
   if(icon) icon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 }
 
+let activeDetail = {title:"", body:"", key:""};
+
+function detailToolbarMarkup(){
+  return `<div class="detail-tools" role="group" aria-label="أدوات المادة">
+    <button type="button" data-detail-action="share"><i class="fa-solid fa-share-nodes"></i><span>مشاركة</span></button>
+    <button type="button" data-detail-action="copy"><i class="fa-regular fa-copy"></i><span>نسخ الخبر</span></button>
+    <button type="button" data-detail-action="link"><i class="fa-solid fa-link"></i><span>نسخ الرابط</span></button>
+    <button type="button" data-detail-action="print"><i class="fa-solid fa-print"></i><span>طباعة الخبر</span></button>
+    <button type="button" data-detail-action="favorite"><i class="fa-regular fa-star"></i><span>إضافة للمفضلة</span></button>
+  </div>`;
+}
+
+function setActiveDetail(title, body){
+  activeDetail = {title:String(title || "المادة"), body:String(body || ""), key:location.pathname + "|" + String(title || "")};
+}
+
+function getFavoriteItems(){
+  try { return JSON.parse(localStorage.getItem("aqeelaFavorites") || "[]"); }
+  catch (_) { return []; }
+}
+
+function handleDetailAction(action){
+  const title = activeDetail.title || $("#detailsTitle")?.textContent || "المادة";
+  const body = activeDetail.body || $("#detailsBody")?.innerText || "";
+  const text = [title, body].filter(Boolean).join("\n\n");
+  const url = location.href;
+  if(action === "share"){
+    if(navigator.share){
+      navigator.share({title, text, url}).catch(()=>{});
+    }else{
+      copyText(url, "تم نسخ الرابط؛ يمكنك مشاركته");
+    }
+  }else if(action === "copy"){
+    copyText(text, "تم نسخ نص المادة");
+  }else if(action === "link"){
+    copyText(url, "تم نسخ رابط الصفحة");
+  }else if(action === "favorite"){
+    const items = getFavoriteItems();
+    const index = items.findIndex(item=>item.key===activeDetail.key);
+    if(index >= 0){
+      items.splice(index,1);
+      localStorage.setItem("aqeelaFavorites",JSON.stringify(items));
+      showToast("أزيلت المادة من المفضلة");
+    }else{
+      items.unshift({key:activeDetail.key,title,url,body,savedAt:Date.now()});
+      localStorage.setItem("aqeelaFavorites",JSON.stringify(items));
+      showToast("أضيفت المادة إلى المفضلة");
+    }
+    updateFavoriteButtons();
+  }else if(action === "print"){
+    document.body.classList.add("printing-detail");
+    window.print();
+    setTimeout(()=>document.body.classList.remove("printing-detail"),500);
+  }
+}
+
+function copyText(value, message){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(value).then(()=>showToast(message)).catch(()=>fallbackCopy(value,message));
+  }else fallbackCopy(value,message);
+}
+function fallbackCopy(value,message){
+  const field=document.createElement("textarea");
+  field.value=value; field.setAttribute("readonly","");
+  field.style.position="fixed"; field.style.opacity="0";
+  document.body.appendChild(field); field.select();
+  try { document.execCommand("copy"); showToast(message); }
+  catch(_){ showToast("تعذر النسخ في هذا المتصفح"); }
+  field.remove();
+}
+function updateFavoriteButtons(){
+  const saved=getFavoriteItems().some(item=>item.key===activeDetail.key);
+  $('[data-detail-action="favorite"]').forEach(button=>{
+    button.classList.toggle("is-favorite",saved);
+    const icon=button.querySelector("i"), label=button.querySelector("span");
+    if(icon) icon.className=saved?"fa-solid fa-star":"fa-regular fa-star";
+    if(label) label.textContent=saved?"إزالة من المفضلة":"إضافة للمفضلة";
+  });
+}
+
 function openDetails(kicker, title, body){
   if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = kicker;
   $("#detailsTitle").textContent = title;
-  $("#detailsBody").textContent = body;
+  setActiveDetail(title,body);
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${esc(body)}</div>`;
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
   syncHeaderMode();
   detailsTrap = trapFocus($("#detailsPanel"));
+  updateFavoriteButtons();
   $("#detailsOk").focus();
 }
 
@@ -564,6 +646,7 @@ function renderNewsDetail(){
   const author = item.author || "مؤسسة العقيلة";
   const category = item.category || "أخبار المؤسسة";
   const content = item.body || item.desc || "لا توجد تفاصيل إضافية لهذا الخبر حالياً.";
+  setActiveDetail(title, content);
   let media = "";
   if(item.url){
     const url = esc(item.url);
@@ -592,6 +675,7 @@ function renderNewsDetail(){
         <span><i class="fa-solid fa-folder-open"></i> ${esc(category)}</span>
       </div>
       <h1 class="news-detail-title">${esc(title)}</h1>
+      ${detailToolbarMarkup()}
       ${media}
       <div class="news-detail-copy">${esc(content).replace(/\n/g,"<br>")}</div>
     </article>
@@ -605,6 +689,7 @@ function openNewsDetails(item){
   if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = item.date || "أخبار المؤسسة";
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
+  setActiveDetail(item.title || "تفاصيل الخبر", item.body || item.desc || "");
   const summary = "";
   const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\\n/g,"<br>")}</p></div>` : "";
   let media = "";
@@ -618,7 +703,8 @@ function openNewsDetails(item){
       media = `<p class="news-detail-link"><a href="${url}" target="_blank" rel="noopener">عرض الصورة أو الفيديو أو الملف</a></p>`;
     }
   }
-  $("#detailsBody").innerHTML = summary + media + body || "لا توجد تفاصيل إضافية لهذا الخبر.";
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + (summary + media + body || "لا توجد تفاصيل إضافية لهذا الخبر.");
+  updateFavoriteButtons();
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
@@ -991,6 +1077,9 @@ function searchSite(query){
 
 /* ===== معالجة النقرات ===== */
 document.addEventListener("click", e => {
+  const detailAction = e.target.closest("[data-detail-action]");
+  if(detailAction){ handleDetailAction(detailAction.dataset.detailAction); return; }
+
   if(!e.target.closest("#mainNav") && !e.target.closest("#menuToggle")){
     const nav = $("#mainNav");
     if(nav && nav.classList.contains("open")) toggleMenu(false);
