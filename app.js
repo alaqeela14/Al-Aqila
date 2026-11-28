@@ -28,6 +28,7 @@ const DATA = {
     {icon:"fa-seedling",title:"المبادرات الثقافية",desc:"دعم المشاريع التي تخدم المجتمع."},
     {icon:"fa-archive",title:"الأرشيف الرقمي",desc:"فهرسة المحتوى والمحاضرات والإصدارات."}
   ],
+  research:[],
   articles:[
     {title:"كيف نبني محتوى ثقافياً نافعاً؟",author:"مقالة قابلة للتحديث"},
     {title:"أهمية تنظيم المعرفة الإسلامية رقمياً",author:"مقالة قابلة للتحديث"},
@@ -794,6 +795,37 @@ function updateLatest(){
 }
 
 /* ===== رندر الصفحة الرئيسية ===== */
+function renderResearch(){
+  const root=$("#researchGrid");
+  if(!root) return;
+  root.innerHTML=DATA.research.map((item,index)=>`
+    <article class="card news-card card-hover" data-research-index="${index}" tabindex="0" role="button" aria-label="قراءة البحث أو المقال: ${esc(item.title)}">
+      <div class="meta"><i class="fa-regular fa-calendar"></i><span>${esc(item.date||"بحوث ومقالات")}</span></div>
+      <h3>${esc(item.title)}</h3>
+      <p>${esc(item.summary||"اضغط لقراءة البحث أو المقال كاملاً")}</p>
+      ${item.url?'<span class="news-related-date"><i class="fa-solid fa-paperclip"></i> يتوفر مرفق</span>':""}
+    </article>
+  `).join("")||'<div class="empty">لا توجد بحوث أو مقالات منشورة حالياً.</div>';
+}
+
+function openResearchDetails(item){
+  const title=item.title||"بحث أو مقال";
+  const body=item.body||item.summary||"لا يوجد نص إضافي لهذه المادة حالياً.";
+  if(!detailsHistoryEntry){history.pushState({newsDetailsModal:true},"",location.href);detailsHistoryEntry=true;}
+  $("#detailsKicker").textContent=item.date||"بحوث ومقالات";
+  $("#detailsTitle").textContent=title;
+  setActiveDetail(title,body);
+  const attachment=item.url?'<p class="news-detail-file"><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> عرض المرفق أو تحميله</a></p>':"";
+  $("#detailsBody").innerHTML=detailToolbarMarkup()+attachment+'<div class="detail-action-content">'+esc(body).replace(/\\n/g,"<br>")+"</div>";
+  $("#detailsPanel").classList.add("open");
+  $("#detailsPanel").setAttribute("aria-hidden","false");
+  document.body.classList.add("no-scroll");
+  syncHeaderMode();
+  detailsTrap=trapFocus($("#detailsPanel"));
+  updateFavoriteButtons();
+  $("#detailsOk").focus();
+}
+
 function renderHome(){
   $("#newsHome").innerHTML = DATA.news.slice(0,3).map((item, index) => `
     <article class="card news-card card-hover" data-news-index="${index}" tabindex="0" role="button" aria-label="عرض تفاصيل الخبر: ${esc(item.title)}">
@@ -1128,6 +1160,9 @@ document.addEventListener("click", e => {
     return;
   }
 
+  const researchCard=e.target.closest("[data-research-index]");
+  if(researchCard){openResearchDetails(DATA.research[Number(researchCard.dataset.researchIndex)]||{});return;}
+
   const newsCard = e.target.closest("[data-news-index]");
   if(newsCard){ selectedNewsIndex = Number(newsCard.dataset.newsIndex) || 0; navigateTo("page-news-detail"); return; }
 
@@ -1303,6 +1338,7 @@ function initToTop(){
 /* ===== التهيئة ===== */
 function init(){
   renderHome();
+  renderResearch();
   renderTafsirSeries();
   renderFikraSeries();
   renderOpportunities();
@@ -1359,13 +1395,14 @@ async function loadManagedSiteContent(){
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
     if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
+    if(grouped.research?.length) DATA.research=grouped.research.map(x=>({title:x.title,date:x.item_date||"",summary:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.activities?.length) DATA.activities = grouped.activities.map(x=>({icon:"fa-calendar-check",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.series?.length) DATA.series = grouped.series.map(x=>({title:x.title,icon:"fa-video"}));
     if(grouped.topics?.length) DATA.topics = grouped.topics.map(x=>x.title);
     if(grouped.news?.length) DATA.latest = grouped.news.slice(0,5).map(x=>({title:x.title,date:x.item_date||"أخبار المؤسسة"}));
-    renderHome();renderTafsirSeries();renderTopics();renderBooks();renderArticles();
+    renderHome();renderResearch();renderTafsirSeries();renderTopics();renderBooks();renderArticles();
   }catch(error){
     console.warn("تعذر تحميل المحتوى المُدار؛ سيستمر الموقع بالبيانات الحالية:",error);
   }
