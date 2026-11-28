@@ -180,12 +180,12 @@
     currentSection=section;$("#pageHeading").textContent=labels[section]||"إدارة المحتوى";$("#contentTitle").textContent=labels[section]||"المحتوى";
     $("#contentDescription").textContent="إضافة المواد وتعديلها ونشرها أو حفظها كمسودات";
     show($("#overviewView"),false);show($("#mediaView"),false);show($("#navigationView"),false);show($("#contentView"),true);
-    $$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));renderRows();
+    $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));renderRows();
   }
   const $$=(s)=>Array.from(document.querySelectorAll(s));
   function showOverview(){
     $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);show($("#navigationView"),false);
-    $$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
+    $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
   }
   async function enter(user){
     const admin=await isAdmin(user);if(!admin)throw new Error("هذا الحساب غير مخوّل لإدارة الموقع. اطلب من مسؤول النظام إضافته إلى قائمة المديرين.");
