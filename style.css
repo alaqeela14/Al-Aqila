@@ -1337,3 +1337,5 @@ body.content-view .header-center{
  .nav-dropdown{position:static;min-width:0;border:0;border-right:2px solid var(--gold);border-radius:0;margin:2px 12px 8px 0;padding:3px 7px;background:rgba(0,0,0,.12);box-shadow:none}
  .nav-dropdown .nav-child{padding:9px 12px}
 }
+
+.nav-empty{display:block;color:#cbd8ce;font-size:11px;padding:9px 12px}
