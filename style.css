@@ -1260,3 +1260,30 @@ footer .footer-title,footer .footer-links,footer .footer-brand p{font-size:12px}
 @media(min-width:901px){
   .social-strip .menu-toggle{display:none !important}
 }
+
+
+/* وضع الصفحات الداخلية: إبقاء هوية المؤسسة وإخفاء أشرطة الترويسة الثانوية */
+body.content-view .header-actions-wrap,
+body.content-view .header-date,
+body.content-view .nav-wrap,
+body.content-view + .social-strip,
+body.content-view ~ .social-strip,
+body.content-view .marquee{
+  display:none !important;
+}
+body.content-view .site-header{
+  position:relative;
+}
+body.content-view .header-main{
+  padding:10px 0;
+}
+body.content-view .header-grid{
+  grid-template-columns:1fr;
+  justify-items:center;
+}
+body.content-view .brand-block{
+  justify-content:center;
+}
+body.content-view .header-center{
+  display:none !important;
+}
