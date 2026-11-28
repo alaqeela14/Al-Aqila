@@ -637,6 +637,26 @@ function openDetails(kicker, title, body){
   $("#detailsOk").focus();
 }
 
+
+// عرض تفاصيل البحث أو المقال مع رابط المرفق إن وجد
+function openArticleDetails(item){
+  if(!item) return;
+  if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
+  const body = item.body || item.author || "لا توجد تفاصيل إضافية لهذا المقال حالياً.";
+  $("#detailsKicker").textContent = "بحوث ومقالات";
+  $("#detailsTitle").textContent = item.title || "بحث ومقال";
+  setActiveDetail(item.title,body);
+  const attachment = item.url ? `<p class="news-detail-file"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> فتح المرفق</a></p>` : "";
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${esc(body)}</div>` + attachment;
+  $("#detailsPanel").classList.add("open");
+  $("#detailsPanel").setAttribute("aria-hidden","false");
+  document.body.classList.add("no-scroll");
+  syncHeaderMode();
+  detailsTrap = trapFocus($("#detailsPanel"));
+  updateFavoriteButtons();
+  $("#detailsOk").focus();
+}
+
 let selectedNewsIndex = 0;
 
 function renderNewsDetail(){
@@ -1103,8 +1123,7 @@ document.addEventListener("click", e => {
   if(articleCard){
     const item = DATA.articles[Number(articleCard.dataset.articleIndex)];
     if(item){
-      const body = [item.body || item.author || "", item.url ? "المرفق: " + item.url : ""].filter(Boolean).join("\\n\\n");
-      openDetails("بحوث ومقالات", item.title, body || "لا توجد تفاصيل إضافية لهذا المقال حالياً.");
+      openArticleDetails(item);
     }
     return;
   }
