@@ -1394,8 +1394,10 @@ async function loadManagedSiteContent(){
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
-    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
-    if(grouped.research?.length) DATA.research=grouped.research.map(x=>({title:x.title,date:x.item_date||"",summary:x.summary||"",body:x.body||"",url:x.media_url||""}));
+    if(grouped.articles?.length){
+      DATA.articles=grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||"",date:x.item_date||"",summary:x.summary||""}));
+      DATA.research=grouped.articles.map(x=>({title:x.title,date:x.item_date||"",summary:x.summary||"",body:x.body||"",url:x.media_url||""}));
+    }
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.activities?.length) DATA.activities = grouped.activities.map(x=>({icon:"fa-calendar-check",title:x.title,desc:x.summary||x.body||""}));
