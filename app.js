@@ -1131,6 +1131,15 @@ document.addEventListener("click", e => {
   const newsCard = e.target.closest("[data-news-index]");
   if(newsCard){ selectedNewsIndex = Number(newsCard.dataset.newsIndex) || 0; navigateTo("page-news-detail"); return; }
 
+  const menuToggle=e.target.closest("[data-menu-toggle]");
+  if(menuToggle){
+    const group=menuToggle.closest(".nav-group");
+    const wasOpen=group?.classList.contains("open");
+    document.querySelectorAll(".nav-group.open").forEach(x=>{x.classList.remove("open");x.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded","false");});
+    if(group&&!wasOpen){group.classList.add("open");menuToggle.setAttribute("aria-expanded","true");}
+    return;
+  }
+
   const targetBtn = e.target.closest("[data-target]");
   if(targetBtn && !targetBtn.closest(".search-panel")){
     e.preventDefault();
@@ -1343,6 +1352,22 @@ window.addEventListener("popstate", (event) => {
   else if(!hash && currentPage !== "page-home"){ navigateTo("page-home",{fromHash:true}); }
 });
 
+
+function renderManagedNavigation(items){
+  const nav=document.getElementById("mainNav");
+  if(!nav||!Array.isArray(items)||!items.length)return;
+  const visible=items.filter(x=>x.is_visible).sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
+  const roots=visible.filter(x=>!x.parent_id);
+  const escNav=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  nav.innerHTML=roots.map(root=>{
+    const children=visible.filter(x=>x.parent_id===root.id);
+    if(children.length){
+      return '<div class="nav-group"><button class="nav-link nav-parent" type="button" data-menu-toggle="'+root.id+'" aria-expanded="false">'+escNav(root.title)+' <i class="fa-solid fa-chevron-down"></i></button><div class="nav-dropdown">'+children.map(child=>'<button class="nav-link nav-child" type="button" data-target="'+escNav(child.target||"page-home")+'">'+escNav(child.title)+'</button>').join("")+'</div></div>';
+    }
+    return '<button class="nav-link" type="button" data-target="'+escNav(root.target||"page-home")+'">'+escNav(root.title)+'</button>';
+  }).join("");
+}
+
 async function loadManagedSiteContent(){
   const cfg = window.SUPABASE_CONFIG || {};
   if(!window.supabase || !cfg.url || !cfg.anonKey || cfg.url.includes("YOUR_") || cfg.anonKey.includes("YOUR_")) return;
@@ -1354,6 +1379,8 @@ async function loadManagedSiteContent(){
       .order("sort_order",{ascending:true})
       .order("created_at",{ascending:false});
     if(error) throw error;
+    const {data:menuItems,error:menuError}=await client.from("navigation_items").select("id,title,target,parent_id,sort_order,is_visible").eq("is_visible",true).order("sort_order",{ascending:true});
+    if(!menuError&&menuItems?.length)renderManagedNavigation(menuItems);
     const grouped = {};
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.quote?.length){
