@@ -38,12 +38,12 @@
     $("#contentRows").innerHTML=records.map(x=>`<tr><td><strong>${escapeHTML(x.title)}</strong><br><small>${escapeHTML(x.summary||"")}</small></td><td>${escapeHTML(labels[x.section]||x.section)}</td><td><span class="status ${x.published?"live":"draft"}">${x.published?"منشور":"مسودة"}</span></td><td>${escapeHTML(x.item_date||new Date(x.created_at).toLocaleDateString("ar"))}</td><td><div class="actions"><button class="action-btn" data-edit="${x.id}" title="تعديل"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" data-delete="${x.id}" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join("")||'<tr><td colspan="5" class="empty-state">لا توجد مواد مطابقة.</td></tr>';
   }
   function updateEditorLabels(){
-    const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books";
-    $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":"نبذة مختصرة";
-    $("#bodyLabel").textContent=isNews?"نص الخبر":"التفاصيل";
-    $("#mediaLabel").textContent=isNews?"صورة الخبر أو الفيديو":"صورة المادة أو ملفها";
-    $("#itemSummary").placeholder=isNews?"اكتب موجزاً مختصراً عن الخبر":isBook?"نبذة مختصرة عن الكتاب":"اكتب وصفاً موجزاً للمادة";
-    $("#itemBody").placeholder=isNews?"اكتب نص الخبر الكامل هنا":"النص الكامل أو التفاصيل الإضافية";
+    const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books",isResearch=section==="articles";
+    $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":isResearch?"ملخص البحث أو المقال":"نبذة مختصرة";
+    $("#bodyLabel").textContent=isNews?"نص الخبر":isResearch?"نص البحث أو المقال":"التفاصيل";
+    $("#mediaLabel").textContent=isNews?"صورة الخبر أو الفيديو":isResearch?"ملف البحث أو صورة المقال":"صورة المادة أو ملفها";
+    $("#itemSummary").placeholder=isNews?"اكتب موجزاً مختصراً عن الخبر":isBook?"نبذة مختصرة عن الكتاب":isResearch?"اكتب ملخص البحث أو المقال":"اكتب وصفاً موجزاً للمادة";
+    $("#itemBody").placeholder=isNews?"اكتب نص الخبر الكامل هنا":isResearch?"اكتب نص البحث أو المقال كاملاً":"النص الكامل أو التفاصيل الإضافية";
     show($("#bookFields"),isBook);show($("#itemBody").parentElement,!isBook);show($("#itemMediaFile").parentElement,!isBook);
   }
   function openEditor(item=null){
