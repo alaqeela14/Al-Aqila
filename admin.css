@@ -22,3 +22,7 @@
 }
 
 .book-cover{display:block;width:100%;max-height:300px;object-fit:contain;margin:0 auto 12px;border-radius:10px}.book-author{font-weight:700}.book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.book-actions a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:9px}
+
+
+/* مساحة كتابة موسعة لنصوص المواد والاقتباسات الطويلة */
+#itemTitle{min-height:112px;resize:vertical;line-height:1.9}
