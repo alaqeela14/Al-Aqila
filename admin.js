@@ -3,7 +3,7 @@
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_") && window.supabase;
   const $ = (s) => document.querySelector(s);
-  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"المقالات والمواد",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات"};
+  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات"};
   let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null;
   const show = (el, yes) => el.classList.toggle("hidden", !yes);
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
