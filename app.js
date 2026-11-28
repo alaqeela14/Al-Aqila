@@ -805,12 +805,13 @@ function renderHome(){
     </article>
   `).join("");
 
-  $("#articlesHome").innerHTML = DATA.articles.map(item => `
-    <article class="article card-hover">
+  $("#articlesHome").innerHTML = DATA.articles.slice(0,4).map((item,index) => `
+    <article class="article card-hover" role="button" tabindex="0" data-article-index="${index}">
       <div class="article-thumb"><i class="fa-solid fa-book-open"></i></div>
-      <div><h4>${esc(item.title)}</h4><small>${esc(item.author)}</small></div>
+      <div><h4>${esc(item.title)}</h4><small>${esc(item.author||"مؤسسة العقيلة")}</small></div>
     </article>
   `).join("");
+  renderArticles();
 
   $("#lessonsPreview").innerHTML = DATA.lessons.map(item => `
     <button class="item-btn" type="button" data-target="page-lectures-list">
@@ -927,6 +928,19 @@ function renderLessonsGrid(){
   $("#allLessons").innerHTML = Array.from({length:200}, (_, i) => `
     <button class="lesson-btn" type="button" data-demo="lesson" data-number="${i+1}">${i+1}</button>
   `).join("");
+}
+
+function renderArticles(){
+  const grid = document.getElementById("articlesGrid");
+  if(!grid) return;
+  grid.innerHTML = DATA.articles.map((item,index) => `
+    <article class="card news-card card-hover" data-article-index="${index}" tabindex="0" role="button" aria-label="قراءة: ${esc(item.title)}">
+      <div class="meta"><i class="fa-solid fa-file-lines"></i><span>بحث ومقال</span></div>
+      <h3>${esc(item.title)}</h3>
+      <p>${esc(item.author || "مؤسسة العقيلة")}</p>
+      <span class="read-more">قراءة المقال <i class="fa-solid fa-arrow-left"></i></span>
+    </article>
+  `).join("") || '<div class="card empty">لا توجد بحوث أو مقالات منشورة حالياً.</div>';
 }
 
 function renderBooks(){
@@ -1083,6 +1097,16 @@ document.addEventListener("click", e => {
   if(!e.target.closest("#mainNav") && !e.target.closest("#menuToggle")){
     const nav = $("#mainNav");
     if(nav && nav.classList.contains("open")) toggleMenu(false);
+  }
+
+  const articleCard = e.target.closest("[data-article-index]");
+  if(articleCard){
+    const item = DATA.articles[Number(articleCard.dataset.articleIndex)];
+    if(item){
+      const body = [item.body || item.author || "", item.url ? "المرفق: " + item.url : ""].filter(Boolean).join("\\n\\n");
+      openDetails("بحوث ومقالات", item.title, body || "لا توجد تفاصيل إضافية لهذا المقال حالياً.");
+    }
+    return;
   }
 
   const newsCard = e.target.closest("[data-news-index]");
@@ -1267,6 +1291,7 @@ function init(){
   renderIslamicVirtue();
   renderTopics();
   renderBooks();
+  renderArticles();
   renderLibrary();
   renderArchive();
   startCarousel();
@@ -1314,14 +1339,14 @@ async function loadManagedSiteContent(){
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
-    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",url:x.media_url||""}));
+    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.activities?.length) DATA.activities = grouped.activities.map(x=>({icon:"fa-calendar-check",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.series?.length) DATA.series = grouped.series.map(x=>({title:x.title,icon:"fa-video"}));
     if(grouped.topics?.length) DATA.topics = grouped.topics.map(x=>x.title);
     if(grouped.news?.length) DATA.latest = grouped.news.slice(0,5).map(x=>({title:x.title,date:x.item_date||"أخبار المؤسسة"}));
-    renderHome();renderTafsirSeries();renderTopics();renderBooks();
+    renderHome();renderTafsirSeries();renderTopics();renderBooks();renderArticles();
   }catch(error){
     console.warn("تعذر تحميل المحتوى المُدار؛ سيستمر الموقع بالبيانات الحالية:",error);
   }
