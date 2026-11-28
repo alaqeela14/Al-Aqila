@@ -554,6 +554,52 @@ function openDetails(kicker, title, body){
   $("#detailsOk").focus();
 }
 
+let selectedNewsIndex = 0;
+
+function renderNewsDetail(){
+  const item = DATA.news[selectedNewsIndex] || {};
+  const title = item.title || "تفاصيل الخبر";
+  const date = item.date || "";
+  const author = item.author || "مؤسسة العقيلة";
+  const category = item.category || "أخبار المؤسسة";
+  const content = item.body || item.desc || "لا توجد تفاصيل إضافية لهذا الخبر حالياً.";
+  let media = "";
+  if(item.url){
+    const url = esc(item.url);
+    if(/\.(mp4|webm)(?:[?#]|$)/i.test(item.url)){
+      media = `<figure class="news-detail-media"><video controls playsinline preload="metadata" src="${url}"></video><figcaption>${esc(item.caption || title)}</figcaption></figure>`;
+    }else if(/\.(jpe?g|png|webp|gif|avif)(?:[?#]|$)/i.test(item.url)){
+      media = `<figure class="news-detail-media"><img src="${url}" alt="${esc(title)}"><figcaption>${esc(item.caption || title)}</figcaption></figure>`;
+    }else{
+      media = `<p class="news-detail-file"><a href="${url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> عرض المرفق</a></p>`;
+    }
+  }
+  const related = DATA.news.map((news,index)=>({news,index})).filter(x=>x.index!==selectedNewsIndex).slice(0,5);
+  const relatedHtml = related.length ? related.map(({news,index})=>`
+    <button class="news-related-item" type="button" data-news-index="${index}">
+      <span class="news-related-date">${esc(news.date || "أخبار المؤسسة")}</span>
+      <strong>${esc(news.title || "خبر للمؤسسة")}</strong>
+      <span class="news-related-summary">${esc(news.desc || "")}</span>
+    </button>`).join("") : `<p class="news-related-empty">لا توجد أخبار أخرى حالياً.</p>`;
+  const root = document.getElementById("newsDetailContent");
+  if(!root) return;
+  root.innerHTML = `
+    <article class="news-detail-main">
+      <div class="news-detail-meta">
+        <span><i class="fa-regular fa-calendar"></i> ${esc(date)}</span>
+        <span><i class="fa-regular fa-user"></i> ${esc(author)}</span>
+        <span><i class="fa-solid fa-folder-open"></i> ${esc(category)}</span>
+      </div>
+      <h1 class="news-detail-title">${esc(title)}</h1>
+      ${media}
+      <div class="news-detail-copy">${esc(content).replace(/\n/g,"<br>")}</div>
+    </article>
+    <aside class="news-detail-sidebar" aria-label="أخبار ذات صلة">
+      <h2><i class="fa-regular fa-newspaper"></i> أخبار ذات صلة</h2>
+      <div class="news-related-list">${relatedHtml}</div>
+    </aside>`;
+}
+
 function openNewsDetails(item){
   if(!detailsHistoryEntry){ history.pushState({newsDetailsModal:true},"",location.href); detailsHistoryEntry=true; }
   $("#detailsKicker").textContent = item.date || "أخبار المؤسسة";
@@ -613,6 +659,7 @@ function navigateTo(pageId, opts = {}){
   if(pageId === "page-ayahs") renderAyahs(opts.name || currentSurah.name, opts.index || currentSurah.index);
   if(pageId === "page-lecture-items") renderLectureItems(opts.topic || "");
   if(pageId === "page-lessons-grid") renderLessonsGrid();
+  if(pageId === "page-news-detail") renderNewsDetail();
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -942,7 +989,7 @@ document.addEventListener("click", e => {
   }
 
   const newsCard = e.target.closest("[data-news-index]");
-  if(newsCard){ openNewsDetails(DATA.news[Number(newsCard.dataset.newsIndex)] || {}); return; }
+  if(newsCard){ selectedNewsIndex = Number(newsCard.dataset.newsIndex) || 0; navigateTo("page-news-detail"); return; }
 
   const targetBtn = e.target.closest("[data-target]");
   if(targetBtn && !targetBtn.closest(".search-panel")){
