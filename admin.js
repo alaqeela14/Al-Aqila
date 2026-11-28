@@ -4,7 +4,7 @@
   const ready = cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_") && window.supabase;
   const $ = (s) => document.querySelector(s);
   const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
-  let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null;
+  let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null, navigationItems = [];
   const show = (el, yes) => el.classList.toggle("hidden", !yes);
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
   const toast = (message) => { const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600); };
@@ -22,6 +22,61 @@
     if(error) throw error;
     return data;
   }
+
+  const pageNames={"page-home":"الرئيسية","page-tafsir":"تفسير القرآن الكريم","page-noor-week":"نور الأسبوع","page-duas":"أدعية وزيارات","page-lectures":"الدروس والمحاضرات","page-news":"أخبار ونشاطات","page-articles":"بحوث ومقالات","page-books":"مكتبة المؤسسة","page-fatwa":"استفتاء","page-visuals":"قسم المرئيات","page-audios":"قسم الصوتيات","page-wasaya":"وصايا","page-cultural-projects":"المشاريع الثقافية","page-charity-projects":"المشاريع الخيرية","page-archive":"الأرشيف","page-about":"عن المؤسسة","page-contact":"تواصل معنا","page-useful":"مواقع مفيدة"};
+  async function loadNavigation(){
+    const {data,error}=await client.from("navigation_items").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+    if(error)throw error;
+    navigationItems=data||[];renderNavigationRows();refreshParentOptions();
+  }
+  function refreshParentOptions(){
+    const current=$("#navItemId").value;
+    $("#navParent").innerHTML='<option value="">قسم رئيسي (بدون أب)</option>'+navigationItems.filter(x=>!x.parent_id&&x.id!==current).map(x=>'<option value="'+x.id+'">'+escapeHTML(x.title)+'</option>').join("");
+  }
+  function renderNavigationRows(){
+    const rows=[...navigationItems].sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
+    $("#navigationRows").innerHTML=rows.map(x=>{
+      const parent=navigationItems.find(p=>p.id===x.parent_id);
+      return '<tr><td><strong>'+(parent?'↳ ':'')+escapeHTML(x.title)+'</strong></td><td>'+(parent?'فرعي':'رئيسي')+'</td><td>'+escapeHTML(pageNames[x.target]||"قائمة منسدلة")+'</td><td>'+Number(x.sort_order||0)+'</td><td><span class="status '+(x.is_visible?'live':'draft')+'">'+(x.is_visible?'ظاهر':'مخفي')+'</span></td><td><div class="actions"><button class="action-btn" data-nav-edit="'+x.id+'" title="تعديل"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" data-nav-delete="'+x.id+'" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>';
+    }).join("")||'<tr><td colspan="6" class="empty-state">لا توجد أقسام في القائمة بعد.</td></tr>';
+  }
+  function resetNavigationForm(){
+    $("#navigationForm").reset();$("#navItemId").value="";$("#navSort").value="0";$("#navVisible").checked=true;
+    refreshParentOptions();note("#navNotice","",false);$("#saveNavBtn").textContent="حفظ القسم";
+  }
+  function editNavigationItem(id){
+    const item=navigationItems.find(x=>x.id===id);if(!item)return;
+    $("#navItemId").value=item.id;$("#navTitle").value=item.title;refreshParentOptions();
+    $("#navParent").value=item.parent_id||"";$("#navTarget").value=item.target||"";
+    $("#navSort").value=item.sort_order||0;$("#navVisible").checked=!!item.is_visible;
+    $("#saveNavBtn").textContent="حفظ التعديلات";note("#navNotice","تعديل القسم: "+item.title,false);
+  }
+  async function saveNavigationItem(e){
+    e.preventDefault();
+    const id=$("#navItemId").value,parent=$("#navParent").value||null,target=$("#navTarget").value||null,title=$("#navTitle").value.trim();
+    if(!title){note("#navNotice","يرجى كتابة اسم القسم.");return;}
+    if(parent&&!target){note("#navNotice","اختر صفحة للقسم الفرعي حتى يتمكن الزائر من فتحه.");return;}
+    if(id&&parent===id){note("#navNotice","لا يمكن جعل القسم أباً لنفسه.");return;}
+    const payload={title,parent_id:parent,target,sort_order:Number($("#navSort").value)||0,is_visible:$("#navVisible").checked};
+    const btn=$("#saveNavBtn");btn.disabled=true;
+    try{
+      const result=id?await client.from("navigation_items").update(payload).eq("id",id):await client.from("navigation_items").insert(payload);
+      if(result.error)throw result.error;
+      resetNavigationForm();await loadNavigation();toast("تم حفظ قسم القائمة.");
+    }catch(err){note("#navNotice",err.message||"تعذر حفظ القسم.");}
+    finally{btn.disabled=false;}
+  }
+  async function deleteNavigationItem(id){
+    const item=navigationItems.find(x=>x.id===id);if(!item)return;
+    const children=navigationItems.filter(x=>x.parent_id===id);
+    if(!confirm(children.length?"سيتم حذف القسم وأقسامه الفرعية. هل تتابع؟":"هل تريد حذف هذا القسم من القائمة؟"))return;
+    try{
+      if(children.length){const cr=await client.from("navigation_items").delete().eq("parent_id",id);if(cr.error)throw cr.error;}
+      const result=await client.from("navigation_items").delete().eq("id",id);if(result.error)throw result.error;
+      await loadNavigation();toast("تم حذف القسم.");
+    }catch(err){toast("تعذر حذف القسم: "+err.message);}
+  }
+
   async function loadAll(){
     const {data,error}=await client.from("site_content").select("*").order("created_at",{ascending:false});
     if(error) throw error;
@@ -123,18 +178,18 @@
   function setSection(section){
     currentSection=section;$("#pageHeading").textContent=labels[section]||"إدارة المحتوى";$("#contentTitle").textContent=labels[section]||"المحتوى";
     $("#contentDescription").textContent="إضافة المواد وتعديلها ونشرها أو حفظها كمسودات";
-    show($("#overviewView"),false);show($("#mediaView"),false);show($("#contentView"),true);
+    show($("#overviewView"),false);show($("#mediaView"),false);show($("#navigationView"),false);show($("#contentView"),true);
     $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));renderRows();
   }
   const $$=(s)=>Array.from(document.querySelectorAll(s));
   function showOverview(){
-    $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);
+    $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);show($("#navigationView"),false);
     $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
   }
   async function enter(user){
     const admin=await isAdmin(user);if(!admin)throw new Error("هذا الحساب غير مخوّل لإدارة الموقع. اطلب من مسؤول النظام إضافته إلى قائمة المديرين.");
     currentUser=user;$("#userEmail").textContent=user.email||admin.display_name;
-    show($("#loginView"),false);show($("#dashboardView"),true);await loadAll();showOverview();
+    show($("#loginView"),false);show($("#dashboardView"),true);await loadAll();await loadNavigation();showOverview();
   }
   async function init(){
     if(!ready){setupMessage();return;}
@@ -142,12 +197,25 @@
     $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();note("#loginNotice","جارٍ التحقق...",false);const {data,error}=await client.auth.signInWithPassword({email:$("#loginEmail").value.trim(),password:$("#loginPassword").value});if(error){note("#loginNotice","تعذر تسجيل الدخول: "+error.message);return;}try{await enter(data.user);}catch(err){await client.auth.signOut();note("#loginNotice",err.message);}});
     $("#logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
     $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-    $$(".nav-item").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.section==="overview")showOverview();else if(b.dataset.section==="media"){show($("#overviewView"),false);show($("#contentView"),false);show($("#mediaView"),true);$("#pageHeading").textContent="الملفات والصور";$$(".nav-item").forEach(x=>x.classList.toggle("active",x===b));}else setSection(b.dataset.section);$("#sidebar").classList.remove("open");}));
+    $(".nav-item").forEach(b=>b.addEventListener("click",()=>{
+      const section=b.dataset.section;
+      if(section==="overview")showOverview();
+      else if(section==="media"||section==="navigation"){
+        show($("#overviewView"),false);show($("#contentView"),false);show($("#mediaView"),section==="media");show($("#navigationView"),section==="navigation");
+        $("#pageHeading").textContent=section==="media"?"الملفات والصور":"إدارة أقسام القائمة";
+        $(".nav-item").forEach(x=>x.classList.toggle("active",x===b));
+        if(section==="navigation")loadNavigation().catch(err=>note("#navNotice",err.message));
+      }else setSection(section);
+      $("#sidebar").classList.remove("open");
+    }));
     $("#quickAdd").addEventListener("click",()=>openEditor());$("#addItemBtn").addEventListener("click",()=>openEditor());
     $("#closeEditor").addEventListener("click",closeEditor);$("#cancelEditor").addEventListener("click",closeEditor);
     $("#contentForm").addEventListener("submit",saveItem);$("#itemSection").addEventListener("change",updateEditorLabels);$("#contentSearch").addEventListener("input",renderRows);$("#statusFilter").addEventListener("change",renderRows);
     $("#contentRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(allRecords.find(x=>x.id===edit.dataset.edit));if(del)deleteItem(del.dataset.delete);});
     $("#mediaFile").addEventListener("change",e=>uploadFile(e.target.files[0]));
+    $("#navigationForm").addEventListener("submit",saveNavigationItem);
+    $("#resetNavBtn").addEventListener("click",resetNavigationForm);
+    $("#navigationRows").addEventListener("click",e=>{const edit=e.target.closest("[data-nav-edit]"),del=e.target.closest("[data-nav-delete]");if(edit)editNavigationItem(edit.dataset.navEdit);if(del)deleteNavigationItem(del.dataset.navDelete);});
     const {data:{session}}=await client.auth.getSession();if(session){try{await enter(session.user);}catch(err){await client.auth.signOut();note("#loginNotice",err.message);}}
   }
   document.addEventListener("DOMContentLoaded",init);
