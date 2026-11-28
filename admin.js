@@ -189,7 +189,7 @@
   async function enter(user){
     const admin=await isAdmin(user);if(!admin)throw new Error("هذا الحساب غير مخوّل لإدارة الموقع. اطلب من مسؤول النظام إضافته إلى قائمة المديرين.");
     currentUser=user;$("#userEmail").textContent=user.email||admin.display_name;
-    show($("#loginView"),false);show($("#dashboardView"),true);await loadAll();await loadNavigation();showOverview();
+    show($("#loginView"),false);show($("#dashboardView"),true);await loadAll();await loadNavigation().catch(err=>note("#navNotice","تعذر تحميل القائمة: "+err.message));showOverview();
   }
   async function init(){
     if(!ready){setupMessage();return;}
