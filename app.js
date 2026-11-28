@@ -1090,7 +1090,7 @@ function searchSite(query){
   }
   const pool = [
     ...DATA.news.map(x => ({title:x.title, desc:x.desc || "", target:"page-news"})),
-    ...DATA.articles.map(x => ({title:x.title, desc:x.author || "", target:"page-home"})),
+    ...DATA.articles.map(x => ({title:x.title, desc:x.author || "", target:"page-articles"})),
     ...DATA.lessons.map(x => ({title:x, desc:"", target:"page-lectures"})),
     ...DATA.series.map(x => ({title:x.title, desc:"", target:"page-tafsir-series"})),
     ...DATA.topics.map(x => ({title:x, desc:"", target:"page-lectures-list"})),
