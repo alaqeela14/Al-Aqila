@@ -1204,3 +1204,42 @@ footer .footer-title,footer .footer-links,footer .footer-brand p{font-size:12px}
   .news-detail-title{font-size:28px}
   .news-detail-copy{font-size:16px;line-height:1.85}
 }
+
+
+/* زر القائمة في الجهة المقابلة لأيقونات التواصل */
+@media (max-width:900px){
+  .social-strip{
+    justify-content:space-between;
+    align-items:center;
+    direction:ltr;
+    min-height:54px;
+    padding:6px 18px;
+    gap:14px;
+  }
+  .social-strip .header-socials{
+    justify-content:flex-start;
+    flex:1 1 auto;
+  }
+  .social-strip .menu-toggle{
+    display:grid;
+    place-items:center;
+    flex:0 0 44px;
+    width:44px;
+    height:44px;
+    border:1px solid rgba(234,216,166,.55);
+    border-radius:11px;
+    background:rgba(255,255,255,.09);
+    color:#f2dfaa;
+    font-size:21px;
+    box-shadow:0 2px 7px rgba(0,0,0,.14);
+  }
+  .social-strip .menu-toggle:hover,
+  .social-strip .menu-toggle:focus-visible{
+    background:rgba(255,255,255,.16);
+    border-color:var(--gold-2);
+  }
+}
+@media (max-width:680px){
+  .social-strip{padding:6px 12px;min-height:52px}
+  .social-strip .menu-toggle{width:42px;height:42px;flex-basis:42px;font-size:20px}
+}
