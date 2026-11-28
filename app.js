@@ -1361,10 +1361,11 @@ function renderManagedNavigation(items){
   const escNav=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   nav.innerHTML=roots.map(root=>{
     const children=visible.filter(x=>x.parent_id===root.id);
-    if(children.length){
-      return '<div class="nav-group"><button class="nav-link nav-parent" type="button" data-menu-toggle="'+root.id+'" aria-expanded="false">'+escNav(root.title)+' <i class="fa-solid fa-chevron-down"></i></button><div class="nav-dropdown">'+children.map(child=>'<button class="nav-link nav-child" type="button" data-target="'+escNav(child.target||"page-home")+'">'+escNav(child.title)+'</button>').join("")+'</div></div>';
+    if(children.length||!root.target){
+      const submenu=children.length?children.map(child=>'<button class="nav-link nav-child" type="button" data-target="'+escNav(child.target||"page-home")+'">'+escNav(child.title)+'</button>').join(""):'<span class="nav-empty">يمكن إضافة أقسام فرعية من لوحة التحكم</span>';
+      return '<div class="nav-group"><button class="nav-link nav-parent" type="button" data-menu-toggle="'+root.id+'" aria-expanded="false">'+escNav(root.title)+' <i class="fa-solid fa-chevron-down"></i></button><div class="nav-dropdown">'+submenu+'</div></div>';
     }
-    return '<button class="nav-link" type="button" data-target="'+escNav(root.target||"page-home")+'">'+escNav(root.title)+'</button>';
+    return '<button class="nav-link" type="button" data-target="'+escNav(root.target)+'">'+escNav(root.title)+'</button>';
   }).join("");
 }
 
