@@ -9,6 +9,13 @@
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
   const toast = (message) => { const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600); };
   const escapeHTML = (s) => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Use an ASCII-only object key in storage; retain the Arabic title in content metadata.
+  function makeStoragePath(file){
+    const rawExt=String(file?.name||"").split(".").pop().toLowerCase();
+    const ext=/^[a-z0-9]{1,10}$/.test(rawExt) ? rawExt : "bin";
+    const unique=(window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9-]/gi,"");
+    return `${Date.now()}-${unique}.${ext}`;
+  }
   function setupMessage(){note("#loginNotice","لم يتم إعداد الاتصال بعد. أضف بيانات مشروع Supabase في ملف supabase-config.js ثم أعد تحميل الصفحة.");const submit=$("#loginForm button[type=submit]");if(submit)submit.disabled=true;}
   async function isAdmin(user){
     const {data,error}=await client.from("admin_users").select("user_id,display_name").eq("user_id",user.id).eq("active",true).maybeSingle();
@@ -64,8 +71,7 @@
     try{
       async function uploadToStorage(file){
         if(!file)return "";
-        const safeName=file.name.normalize("NFKD").replace(/[^\w.\-ء-ي]+/g,"-").slice(-90);
-        const path=`${Date.now()}-${safeName}`;
+        const path=makeStoragePath(file);
         const {data:uploaded,error:uploadError}=await client.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
         if(uploadError)throw uploadError;
         return client.storage.from("site-media").getPublicUrl(uploaded.path).data.publicUrl;
@@ -80,8 +86,7 @@
         payload.body=JSON.stringify(meta);
       }else if(selectedMedia){
         note("#editorNotice","جارٍ رفع الصورة أو الفيديو...",false);
-        const safeName=selectedMedia.name.normalize("NFKD").replace(/[^\w.\-ء-ي]+/g,"-").slice(-90);
-        const path=`${Date.now()}-${safeName}`;
+        const path=makeStoragePath(selectedMedia);
         const {data:uploaded,error:uploadError}=await client.storage.from("site-media").upload(path,selectedMedia,{upsert:false,contentType:selectedMedia.type});
         if(uploadError)throw uploadError;
         const {data:publicData}=client.storage.from("site-media").getPublicUrl(uploaded.path);
@@ -104,8 +109,7 @@
   async function uploadFile(file){
     if(!file)return;
     const status=$("#uploadNotice");status.textContent="جارٍ رفع الملف...";
-    const safeName=file.name.normalize("NFKD").replace(/[^\w.\-ء-ي]+/g,"-").slice(-90);
-    const path=`${Date.now()}-${safeName}`;
+    const path=makeStoragePath(file);
     const {data,error}=await client.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
     if(error){status.textContent="فشل الرفع: "+error.message;return;}
     const {data:publicData}=client.storage.from("site-media").getPublicUrl(data.path);
