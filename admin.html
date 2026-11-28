@@ -50,6 +50,7 @@
         <button class="nav-item" data-section="series"><i class="fa-solid fa-layer-group"></i> السلاسل</button>
         <button class="nav-item" data-section="topics"><i class="fa-solid fa-tags"></i> الموضوعات</button>
         <button class="nav-item" data-section="quote"><i class="fa-solid fa-quote-right"></i> كلام المعصوم عليه السلام</button>
+        <button class="nav-item" data-section="navigation"><i class="fa-solid fa-list-tree"></i> إدارة أقسام القائمة</button>
         <button class="nav-item" data-section="media"><i class="fa-solid fa-images"></i> الملفات والصور</button>
       </nav>
       <div class="side-bottom"><a href="./" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> عرض الموقع</a><button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button></div>
@@ -77,6 +78,26 @@
         <div class="content-toolbar"><div><h3 id="contentTitle">المحتوى</h3><p id="contentDescription">إدارة المواد المنشورة والمسودات</p></div><button class="primary-btn" id="addItemBtn"><i class="fa-solid fa-plus"></i> إضافة جديد</button></div>
         <div class="filter-row"><input id="contentSearch" type="search" placeholder="ابحث في العناوين..."><select id="statusFilter"><option value="all">كل الحالات</option><option value="published">منشور</option><option value="draft">مسودة</option></select></div>
         <div class="panel-card table-card"><div class="table-wrap"><table><thead><tr><th>العنوان</th><th>القسم</th><th>الحالة</th><th>تاريخ الإضافة</th><th>الإجراءات</th></tr></thead><tbody id="contentRows"><tr><td colspan="5" class="empty-state">اختر قسماً لعرض مواده.</td></tr></tbody></table></div></div>
+      </section>
+
+
+      <section class="view hidden" id="navigationView">
+        <div class="content-toolbar"><div><h3>إدارة أقسام قائمة الموقع</h3><p>أضف الأقسام الرئيسية والفرعية، وعدّل أسماءها وروابطها وترتيبها.</p></div></div>
+        <div class="panel-card"><form id="navigationForm">
+          <input type="hidden" id="navItemId">
+          <div class="form-grid">
+            <div class="form-field"><label for="navTitle">اسم القسم *</label><input id="navTitle" required maxlength="100" placeholder="مثلاً: المكتبة الرقمية"></div>
+            <div class="form-field"><label for="navParent">القسم الرئيسي</label><select id="navParent"><option value="">قسم رئيسي (بدون أب)</option></select></div>
+            <div class="form-field"><label for="navTarget">الصفحة التي يفتحها القسم</label><select id="navTarget">
+              <option value="">قائمة منسدلة فقط</option><option value="page-home">الرئيسية</option><option value="page-tafsir">تفسير القرآن الكريم</option><option value="page-noor-week">نور الأسبوع</option><option value="page-duas">أدعية وزيارات</option><option value="page-lectures">الدروس والمحاضرات</option><option value="page-news">أخبار ونشاطات</option><option value="page-articles">بحوث ومقالات</option><option value="page-books">مكتبة المؤسسة</option><option value="page-fatwa">استفتاء</option><option value="page-visuals">قسم المرئيات</option><option value="page-audios">قسم الصوتيات</option><option value="page-wasaya">وصايا</option><option value="page-cultural-projects">المشاريع الثقافية</option><option value="page-charity-projects">المشاريع الخيرية</option><option value="page-archive">الأرشيف</option><option value="page-about">عن المؤسسة</option><option value="page-contact">تواصل معنا</option><option value="page-useful">مواقع مفيدة</option>
+            </select></div>
+            <div class="form-field"><label for="navSort">ترتيب الظهور</label><input id="navSort" type="number" value="0"></div>
+            <div class="form-field check-field"><label><input id="navVisible" type="checkbox" checked> إظهار القسم في الموقع</label></div>
+          </div>
+          <div class="modal-actions"><button class="primary-btn" type="submit" id="saveNavBtn">حفظ القسم</button><button class="secondary-btn" type="button" id="resetNavBtn">تفريغ الحقول</button></div>
+          <p class="notice" id="navNotice" role="status"></p>
+        </form></div>
+        <div class="panel-card table-card"><div class="table-wrap"><table><thead><tr><th>اسم القسم</th><th>المستوى</th><th>الصفحة</th><th>الترتيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="navigationRows"><tr><td colspan="6" class="empty-state">جارٍ تحميل الأقسام...</td></tr></tbody></table></div></div>
       </section>
 
       <section class="view hidden" id="mediaView">
