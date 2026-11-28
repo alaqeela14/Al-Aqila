@@ -712,7 +712,7 @@ function openNewsDetails(item){
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
   setActiveDetail(item.title || "تفاصيل الخبر", item.body || item.desc || "");
   const summary = "";
-  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\\n/g,"<br>")}</p></div>` : "";
+  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\n/g,"<br>")}</p></div>` : "";
   let media = "";
   if(item.url){
     const url = esc(item.url);
