@@ -550,6 +550,7 @@ function openDetails(kicker, title, body){
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
+  syncHeaderMode();
   detailsTrap = trapFocus($("#detailsPanel"));
   $("#detailsOk").focus();
 }
@@ -625,11 +626,17 @@ function openNewsDetails(item){
   $("#detailsOk").focus();
 }
 
+function syncHeaderMode(){
+  const detailsOpen = $("#detailsPanel")?.classList.contains("open");
+  document.body.classList.toggle("content-view", currentPage !== "page-home" || Boolean(detailsOpen));
+}
+
 function closeDetails(fromPopState=false){
   $("#detailsPanel").classList.remove("open");
   $("#detailsPanel").setAttribute("aria-hidden","true");
   document.body.classList.remove("no-scroll");
   if(detailsTrap){ detailsTrap(); detailsTrap = null; }
+  syncHeaderMode();
   if(detailsHistoryEntry){ detailsHistoryEntry=false; if(!fromPopState && history.state?.newsDetailsModal) history.back(); }
 }
 
@@ -646,6 +653,7 @@ function navigateTo(pageId, opts = {}){
   $$(".page").forEach(p => p.classList.remove("active"));
   target.classList.add("active");
   currentPage = pageId;
+  syncHeaderMode();
 
   const activeFamily = navFamily[pageId] || pageId;
   $$(".nav-link").forEach(btn => {
