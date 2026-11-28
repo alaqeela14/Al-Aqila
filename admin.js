@@ -41,6 +41,7 @@
     const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books",isResearch=section==="articles",isQuote=section==="quote";
     $("#itemTitle").parentElement.querySelector("label").textContent=isQuote?"نص الحديث أو الحكمة *":"العنوان *";
     $("#itemTitle").placeholder=isQuote?"اكتب نص كلام المعصوم عليه السلام":"عنوان المادة";
+    if(isQuote) $("#itemTitle").removeAttribute("maxlength"); else $("#itemTitle").setAttribute("maxlength","180");
     $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":isResearch?"ملخص البحث أو المقال":isQuote?"المصدر واسم الكتاب ورقم الحديث":"نبذة مختصرة";
     $("#bodyLabel").textContent=isNews?"نص الخبر":isResearch?"نص البحث أو المقال":isQuote?"العنوان الظاهر فوق النص":"التفاصيل";
     $("#mediaLabel").textContent=isNews?"صورة الخبر أو الفيديو":isResearch?"ملف البحث أو صورة المقال":"صورة المادة أو ملفها";
