@@ -1286,3 +1286,30 @@ body.content-view .brand-block{
 body.content-view .header-center{
   display:none !important;
 }
+
+
+/* أدوات مشاركة ونسخ وطباعة ومفضلة صفحات المحتوى */
+.detail-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;direction:rtl}
+.detail-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 10px;border:1px solid rgba(26,77,46,.16);border-radius:8px;background:#fff;color:var(--green-800,#1a4d36);font:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.detail-tools button:hover{background:#f4f7f1;border-color:var(--gold,#c9a227)}
+.detail-tools button i{font-size:12px}
+.detail-tools button.is-favorite{color:#9a7415;border-color:rgba(201,162,39,.55);background:#fffaf0}
+.details-body .detail-tools{margin-top:0}
+@media(max-width:520px){.detail-tools{gap:5px}.detail-tools button{font-size:10px;padding:6px 8px;min-height:30px}}
+@media print{
+  body.printing-detail{background:#fff!important;color:#000!important}
+  body.printing-detail>*{display:none!important}
+  body.printing-detail .news-detail-layout{display:block!important;box-shadow:none!important;border:0!important}
+  body.printing-detail .news-detail-main{display:block!important;width:100%!important;padding:0!important;border:0!important}
+  body.printing-detail .news-detail-sidebar,
+  body.printing-detail .detail-tools,
+  body.printing-detail .news-detail-media video,
+  body.printing-detail .news-detail-file{display:none!important}
+  body.printing-detail .details-panel{display:flex!important;position:static!important;inset:auto!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body.printing-detail .details-dialog{display:block!important;position:static!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:0!important}
+  body.printing-detail .details-head,
+  body.printing-detail .details-close-btn{display:none!important}
+  body.printing-detail .details-body{color:#000!important}
+  body.printing-detail .news-detail-copy,
+  body.printing-detail .detail-action-content{font-size:14pt!important;line-height:1.8!important;color:#000!important}
+}
