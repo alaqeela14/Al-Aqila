@@ -1355,7 +1355,7 @@ window.addEventListener("popstate", (event) => {
 
 function renderManagedNavigation(items){
   const nav=document.getElementById("mainNav");
-  if(!nav||!Array.isArray(items)||!items.length)return;
+  if(!nav||!Array.isArray(items))return;
   const visible=items.filter(x=>x.is_visible).sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
   const roots=visible.filter(x=>!x.parent_id);
   const escNav=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1381,7 +1381,7 @@ async function loadManagedSiteContent(){
       .order("created_at",{ascending:false});
     if(error) throw error;
     const {data:menuItems,error:menuError}=await client.from("navigation_items").select("id,title,target,parent_id,sort_order,is_visible").eq("is_visible",true).order("sort_order",{ascending:true});
-    if(!menuError&&menuItems?.length)renderManagedNavigation(menuItems);
+    if(!menuError)renderManagedNavigation(menuItems||[]);
     const grouped = {};
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.quote?.length){
