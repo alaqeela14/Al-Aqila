@@ -1206,40 +1206,57 @@ footer .footer-title,footer .footer-links,footer .footer-brand p{font-size:12px}
 }
 
 
-/* زر القائمة في الجهة المقابلة لأيقونات التواصل */
-@media (max-width:900px){
-  .social-strip{
-    justify-content:space-between;
-    align-items:center;
-    direction:ltr;
-    min-height:54px;
-    padding:6px 18px;
-    gap:14px;
-  }
-  .social-strip .header-socials{
-    justify-content:flex-start;
-    flex:1 1 auto;
-  }
-  .social-strip .menu-toggle{
-    display:grid;
-    place-items:center;
-    flex:0 0 44px;
-    width:44px;
-    height:44px;
-    border:1px solid rgba(234,216,166,.55);
-    border-radius:11px;
-    background:rgba(255,255,255,.09);
-    color:#f2dfaa;
-    font-size:21px;
-    box-shadow:0 2px 7px rgba(0,0,0,.14);
-  }
-  .social-strip .menu-toggle:hover,
-  .social-strip .menu-toggle:focus-visible{
-    background:rgba(255,255,255,.16);
-    border-color:var(--gold-2);
-  }
+
+
+/* زر القائمة بجوار شريط التواصل */
+.social-strip{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  direction:ltr;
+  gap:12px;
+  min-height:56px;
+  padding:6px 16px;
 }
-@media (max-width:680px){
-  .social-strip{padding:6px 12px;min-height:52px}
-  .social-strip .menu-toggle{width:42px;height:42px;flex-basis:42px;font-size:20px}
+.social-strip .header-socials{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:1 1 auto;
+  gap:6px;
+  flex-wrap:nowrap;
+}
+.social-strip .menu-toggle{
+  display:grid !important;
+  place-items:center;
+  flex:0 0 46px;
+  width:46px;
+  min-width:46px;
+  height:46px;
+  min-height:46px;
+  padding:0;
+  border:1px solid rgba(234,216,166,.65);
+  border-radius:12px;
+  background:rgba(255,255,255,.10);
+  color:#f2dfaa;
+  font-size:22px;
+  line-height:1;
+  box-shadow:0 2px 8px rgba(0,0,0,.16);
+}
+.social-strip .menu-toggle i{font-size:22px}
+.social-strip .menu-toggle:hover,
+.social-strip .menu-toggle:focus-visible{
+  background:rgba(255,255,255,.18);
+  border-color:var(--gold-2);
+  color:#fff;
+}
+@media(max-width:680px){
+  .social-strip{min-height:54px;padding:5px 10px;gap:8px}
+  .social-strip .header-socials{gap:5px}
+  .social-strip .header-socials a{width:24px;height:24px;flex:0 0 24px;font-size:11px}
+  .social-strip .menu-toggle{flex-basis:44px;width:44px;min-width:44px;height:44px;min-height:44px;font-size:21px}
+  .social-strip .menu-toggle i{font-size:21px}
+}
+@media(min-width:901px){
+  .social-strip .menu-toggle{display:none !important}
 }
