@@ -180,12 +180,12 @@
     currentSection=section;$("#pageHeading").textContent=labels[section]||"إدارة المحتوى";$("#contentTitle").textContent=labels[section]||"المحتوى";
     $("#contentDescription").textContent="إضافة المواد وتعديلها ونشرها أو حفظها كمسودات";
     show($("#overviewView"),false);show($("#mediaView"),false);show($("#navigationView"),false);show($("#contentView"),true);
-    $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));renderRows();
+    $$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section===section));renderRows();
   }
   const $$=(s)=>Array.from(document.querySelectorAll(s));
   function showOverview(){
     $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);show($("#navigationView"),false);
-    $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
+    $$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
   }
   async function enter(user){
     const admin=await isAdmin(user);if(!admin)throw new Error("هذا الحساب غير مخوّل لإدارة الموقع. اطلب من مسؤول النظام إضافته إلى قائمة المديرين.");
@@ -198,13 +198,13 @@
     $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();note("#loginNotice","جارٍ التحقق...",false);const {data,error}=await client.auth.signInWithPassword({email:$("#loginEmail").value.trim(),password:$("#loginPassword").value});if(error){note("#loginNotice","تعذر تسجيل الدخول: "+error.message);return;}try{await enter(data.user);}catch(err){await client.auth.signOut();note("#loginNotice",err.message);}});
     $("#logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
     $("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
-    $(".nav-item").forEach(b=>b.addEventListener("click",()=>{
+    $$(".nav-item").forEach(b=>b.addEventListener("click",()=>{
       const section=b.dataset.section;
       if(section==="overview")showOverview();
       else if(section==="media"||section==="navigation"){
         show($("#overviewView"),false);show($("#contentView"),false);show($("#mediaView"),section==="media");show($("#navigationView"),section==="navigation");
         $("#pageHeading").textContent=section==="media"?"الملفات والصور":"إدارة أقسام القائمة";
-        $(".nav-item").forEach(x=>x.classList.toggle("active",x===b));
+        $$(".nav-item").forEach(x=>x.classList.toggle("active",x===b));
         if(section==="navigation")loadNavigation().catch(err=>note("#navNotice",err.message));
       }else setSection(section);
       $("#sidebar").classList.remove("open");
