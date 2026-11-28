@@ -1356,6 +1356,15 @@ async function loadManagedSiteContent(){
     if(error) throw error;
     const grouped = {};
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
+    if(grouped.quote?.length){
+      const quote=grouped.quote[0];
+      const kicker=document.querySelector(".quote-kicker");
+      const text=document.querySelector(".quote-card blockquote");
+      const source=document.querySelector(".quote-source");
+      if(kicker) kicker.textContent=quote.body||"من كلام المعصوم عليه السلام";
+      if(text) text.textContent=quote.title||"";
+      if(source) source.textContent=quote.summary||"";
+    }
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
     if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
