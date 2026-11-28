@@ -3,7 +3,7 @@
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_") && window.supabase;
   const $ = (s) => document.querySelector(s);
-  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات"};
+  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
   let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null;
   const show = (el, yes) => el.classList.toggle("hidden", !yes);
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
@@ -38,18 +38,20 @@
     $("#contentRows").innerHTML=records.map(x=>`<tr><td><strong>${escapeHTML(x.title)}</strong><br><small>${escapeHTML(x.summary||"")}</small></td><td>${escapeHTML(labels[x.section]||x.section)}</td><td><span class="status ${x.published?"live":"draft"}">${x.published?"منشور":"مسودة"}</span></td><td>${escapeHTML(x.item_date||new Date(x.created_at).toLocaleDateString("ar"))}</td><td><div class="actions"><button class="action-btn" data-edit="${x.id}" title="تعديل"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" data-delete="${x.id}" title="حذف"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join("")||'<tr><td colspan="5" class="empty-state">لا توجد مواد مطابقة.</td></tr>';
   }
   function updateEditorLabels(){
-    const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books",isResearch=section==="articles";
-    $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":isResearch?"ملخص البحث أو المقال":"نبذة مختصرة";
-    $("#bodyLabel").textContent=isNews?"نص الخبر":isResearch?"نص البحث أو المقال":"التفاصيل";
+    const section=$("#itemSection").value,isNews=section==="news",isBook=section==="books",isResearch=section==="articles",isQuote=section==="quote";
+    $("#itemTitle").parentElement.querySelector("label").textContent=isQuote?"نص الحديث أو الحكمة *":"العنوان *";
+    $("#itemTitle").placeholder=isQuote?"اكتب نص كلام المعصوم عليه السلام":"عنوان المادة";
+    $("#summaryLabel").textContent=isNews?"موجز الخبر":isBook?"نبذة عن الكتاب":isResearch?"ملخص البحث أو المقال":isQuote?"المصدر واسم الكتاب ورقم الحديث":"نبذة مختصرة";
+    $("#bodyLabel").textContent=isNews?"نص الخبر":isResearch?"نص البحث أو المقال":isQuote?"العنوان الظاهر فوق النص":"التفاصيل";
     $("#mediaLabel").textContent=isNews?"صورة الخبر أو الفيديو":isResearch?"ملف البحث أو صورة المقال":"صورة المادة أو ملفها";
-    $("#itemSummary").placeholder=isNews?"اكتب موجزاً مختصراً عن الخبر":isBook?"نبذة مختصرة عن الكتاب":isResearch?"اكتب ملخص البحث أو المقال":"اكتب وصفاً موجزاً للمادة";
-    $("#itemBody").placeholder=isNews?"اكتب نص الخبر الكامل هنا":isResearch?"اكتب نص البحث أو المقال كاملاً":"النص الكامل أو التفاصيل الإضافية";
-    show($("#bookFields"),isBook);show($("#itemBody").parentElement,!isBook);show($("#itemMediaFile").parentElement,!isBook);
+    $("#itemSummary").placeholder=isQuote?"مثال: أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":isNews?"اكتب موجزاً مختصراً عن الخبر":isBook?"نبذة مختصرة عن الكتاب":isResearch?"اكتب ملخص البحث أو المقال":"اكتب وصفاً موجزاً للمادة";
+    $("#itemBody").placeholder=isQuote?"مثال: من كلام المعصوم عليه السلام":isNews?"اكتب نص الخبر الكامل هنا":isResearch?"اكتب نص البحث أو المقال كاملاً":"النص الكامل أو التفاصيل الإضافية";
+    show($("#bookFields"),isBook);show($("#itemBody").parentElement,!isBook);show($("#itemMediaFile").parentElement,!isBook&&!isQuote);
   }
   function openEditor(item=null){
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
-    $("#itemTitle").value=item?.title||"";$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
-    $("#itemSummary").value=item?.summary||"";$("#itemBody").value=item?.body||"";$("#itemMedia").value=item?.media_url||"";
+    $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
+    $("#itemSummary").value=item?.summary||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");$("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");$("#itemMedia").value=item?.media_url||"";
     let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
     $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
     $("#bookCoverFile").value="";$("#bookPdfFile").value="";$("#bookWordFile").value="";
@@ -57,7 +59,7 @@
     $("#bookPdfCurrent").innerHTML=bookMeta.pdf?'<a href="'+escapeHTML(bookMeta.pdf)+'" target="_blank">ملف PDF الحالي</a>':"";
     $("#bookWordCurrent").innerHTML=bookMeta.word?'<a href="'+escapeHTML(bookMeta.word)+'" target="_blank">ملف Word الحالي</a>':"";
     $("#itemMediaCurrent").innerHTML=item?.media_url?`<a href="${escapeHTML(item.media_url)}" target="_blank" rel="noopener">عرض الوسائط الحالية</a><small>يمكنك اختيار ملف جديد لاستبدالها.</small>`:"";
-    $("#itemSort").value=item?.sort_order??0;$("#itemPublished").checked=!!item?.published;updateEditorLabels();
+    $("#itemSort").value=item?.sort_order??0;$("#itemPublished").checked=item?!!item.published:currentSection==="quote";updateEditorLabels();
     note("#editorNotice","",false);show($("#editorModal"),true);
   }
   function closeEditor(){show($("#editorModal"),false);}
