@@ -1318,3 +1318,22 @@ body.content-view .header-center{
   body.printing-detail .news-detail-copy,
   body.printing-detail .detail-action-content{font-size:14pt!important;line-height:1.8!important;color:#000!important}
 }
+
+/* القوائم الفرعية التي تتم إدارتها من لوحة التحكم */
+.main-nav{overflow:visible}
+.nav-group{position:relative;display:flex;align-items:center}
+.nav-parent{display:inline-flex;align-items:center;gap:7px}
+.nav-parent i{font-size:9px;transition:transform .2s}
+.nav-group.open .nav-parent i{transform:rotate(180deg)}
+.nav-dropdown{display:none;position:absolute;z-index:100;top:100%;right:0;min-width:205px;padding:7px;background:var(--green-950);border:1px solid rgba(201,162,39,.35);border-radius:0 0 12px 12px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.nav-group.open .nav-dropdown{display:grid}
+.nav-dropdown .nav-child{display:block;width:100%;text-align:right;border:0;border-radius:7px;padding:10px 12px}
+.nav-dropdown .nav-child:hover{background:rgba(255,255,255,.09)}
+@media(min-width:901px){.nav-group:hover .nav-dropdown,.nav-group:focus-within .nav-dropdown{display:grid}}
+@media(max-width:900px){
+ .main-nav{overflow-y:auto;max-height:70vh}
+ .nav-group{display:block;width:100%}
+ .nav-parent{width:100%;justify-content:space-between}
+ .nav-dropdown{position:static;min-width:0;border:0;border-right:2px solid var(--gold);border-radius:0;margin:2px 12px 8px 0;padding:3px 7px;background:rgba(0,0,0,.12);box-shadow:none}
+ .nav-dropdown .nav-child{padding:9px 12px}
+}
