@@ -1,5 +1,8 @@
 -- ترحيل إعدادات التصميم العامة لموقع مؤسسة العقيلة
--- نفّذ هذا الملف مرة واحدة في Supabase > SQL Editor.
+-- نفّذ هذا الملف مرة واحدة في Supabase > SQL Editor بعد مخطط لوحة التحكم الأساسي.
+
+alter table public.site_content
+  add column if not exists author_name text not null default '';
 
 create table if not exists public.site_settings (
   id text primary key check (id = 'global'),
