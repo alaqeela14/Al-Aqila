@@ -34,6 +34,6 @@ with check (
 insert into public.site_settings (id, settings)
 values (
   'global',
-  '{"marqueeText":"اللهم صل على محمد وآل محمد، وعجل فرجهم","bodyFontSize":14,"headingFontSize":28,"sectionFontSize":18,"articleFontSize":16,"newsFontSize":15,"authorFontSize":13,"authorColor":"#68716b"}'::jsonb
+  '{"marqueeText":"اللهم صل على محمد وآل محمد، وعجل فرجهم","marqueeEnabled":true,"marqueeSpeed":30,"marqueeDirection":"left","marqueeFontSize":15,"bodyFontSize":14,"headingFontSize":28,"sectionFontSize":18,"articleFontSize":16,"newsFontSize":15,"authorFontSize":13,"authorColor":"#68716b","authorWeight":"400"}'::jsonb
 )
 on conflict (id) do nothing;
