@@ -957,7 +957,7 @@ function renderArticles(){
     <article class="card news-card card-hover" data-article-index="${index}" tabindex="0" role="button" aria-label="قراءة: ${esc(item.title)}">
       <div class="meta"><i class="fa-solid fa-file-lines"></i><span>بحث ومقال</span></div>
       <h3>${esc(item.title)}</h3>
-      <p>${esc(item.author || "مؤسسة العقيلة")}</p>
+      <p class="article-author">${esc(item.author || "مؤسسة العقيلة")}</p>
       <span class="read-more">قراءة المقال <i class="fa-solid fa-arrow-left"></i></span>
     </article>
   `).join("") || '<div class="card empty">لا توجد بحوث أو مقالات منشورة حالياً.</div>';
