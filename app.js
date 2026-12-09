@@ -1327,7 +1327,7 @@ function init(){
   setInterval(updateDates, 1000);
   initTheme();
   initContactForm();
-  initToTop();
+  // زر العودة إلى الأعلى أزيل بناءً على طلب إدارة الموقع.
 
   const initialHash = location.hash.substring(1);
   if(initialHash && document.getElementById(initialHash) && initialHash !== "page-home"){
@@ -1369,6 +1369,14 @@ function renderManagedNavigation(items){
   }).join("");
 }
 
+function applyManagedSiteSettings(settings){
+ const root=document.documentElement;
+ const vars={bodyFontSize:"--site-body-size",headingFontSize:"--site-heading-size",sectionFontSize:"--site-section-size",articleFontSize:"--site-article-size",newsFontSize:"--site-news-size",authorFontSize:"--site-author-size"};
+ Object.entries(vars).forEach(([k,v])=>{const n=Number(settings[k]);if(Number.isFinite(n)&&n>=10&&n<=48)root.style.setProperty(v,n+"px");});
+ if(settings.authorColor)root.style.setProperty("--site-author-color",settings.authorColor);
+ if(typeof settings.marqueeText==="string"&&settings.marqueeText.trim()){const t=document.querySelector(".marquee-track");if(t)t.textContent=settings.marqueeText.trim()+"   —   "+settings.marqueeText.trim();}
+}
+
 async function loadManagedSiteContent(){
   const cfg = window.SUPABASE_CONFIG || {};
   if(!window.supabase || !cfg.url || !cfg.anonKey || cfg.url.includes("YOUR_") || cfg.anonKey.includes("YOUR_")) return;
@@ -1380,6 +1388,8 @@ async function loadManagedSiteContent(){
       .order("sort_order",{ascending:true})
       .order("created_at",{ascending:false});
     if(error) throw error;
+    const {data:siteSettings}=await client.from("site_settings").select("settings").eq("id","global").maybeSingle();
+    if(siteSettings?.settings) applyManagedSiteSettings(siteSettings.settings);
     const {data:menuItems,error:menuError}=await client.from("navigation_items").select("id,title,target,parent_id,sort_order,is_visible").eq("is_visible",true).order("sort_order",{ascending:true});
     if(!menuError)renderManagedNavigation(menuItems||[]);
     const grouped = {};
