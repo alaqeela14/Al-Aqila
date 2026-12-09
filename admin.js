@@ -9,6 +9,23 @@
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
   const toast = (message) => { const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600); };
   const escapeHTML = (s) => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function sanitizeRichHTML(html){
+    const doc=new DOMParser().parseFromString(String(html||""),"text/html");
+    const allowed=new Set(["P","BR","STRONG","B","EM","I","U","SPAN","DIV"]);
+    function clean(node){
+      if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue||"");
+      if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+      const tag=node.tagName;
+      const children=Array.from(node.childNodes).map(clean);
+      if(!allowed.has(tag)){const fragment=document.createDocumentFragment();children.forEach(x=>fragment.appendChild(x));return fragment;}
+      const el=document.createElement(tag.toLowerCase());
+      if(tag==="SPAN"){const color=node.style.color||"";if(/^#[0-9a-f]{6}$/i.test(color))el.style.color=color;}
+      children.forEach(x=>el.appendChild(x));return el;
+    }
+    const out=document.createElement("div");Array.from(doc.body.childNodes).map(clean).forEach(x=>out.appendChild(x));return out.innerHTML;
+  }
+  function syncRichEditor(){const editor=$("#itemBodyEditor"),field=$("#itemBody");if(editor&&field)field.value=sanitizeRichHTML(editor.innerHTML);}
+  function runRichCommand(command,value=null){const editor=$("#itemBodyEditor");if(!editor)return;editor.focus();document.execCommand(command,false,value);syncRichEditor();}
   // Use an ASCII-only object key in storage; retain the Arabic title in content metadata.
   function makeStoragePath(file){
     const rawExt=String(file?.name||"").split(".").pop().toLowerCase();
@@ -80,11 +97,11 @@
 
   async function loadSiteSettings(){
     const {data,error}=await client.from("site_settings").select("settings").eq("id","global").maybeSingle();if(error)throw error;
-    const s=data?.settings||{};$("#settingMarquee").value=s.marqueeText||"";$("#settingBodySize").value=s.bodyFontSize??14;$("#settingHeadingSize").value=s.headingFontSize??28;$("#settingSectionSize").value=s.sectionFontSize??18;$("#settingArticleSize").value=s.articleFontSize??16;$("#settingNewsSize").value=s.newsFontSize??15;$("#settingAuthorSize").value=s.authorFontSize??13;$("#settingAuthorColor").value=s.authorColor||"#68716b";
+    const s=data?.settings||{};$("#settingMarquee").value=s.marqueeText||"";$("#settingMarqueeEnabled").checked=s.marqueeEnabled!==false;$("#settingMarqueeSpeed").value=s.marqueeSpeed??30;$("#settingMarqueeDirection").value=s.marqueeDirection||"left";$("#settingMarqueeSize").value=s.marqueeFontSize??15;$("#settingBodySize").value=s.bodyFontSize??14;$("#settingHeadingSize").value=s.headingFontSize??28;$("#settingSectionSize").value=s.sectionFontSize??18;$("#settingArticleSize").value=s.articleFontSize??16;$("#settingNewsSize").value=s.newsFontSize??15;$("#settingAuthorSize").value=s.authorFontSize??13;$("#settingAuthorColor").value=s.authorColor||"#68716b";$("#settingAuthorWeight").value=s.authorWeight??"400";
   }
   async function saveSiteSettings(e){
-    e.preventDefault();const settings={marqueeText:$("#settingMarquee").value.trim(),bodyFontSize:Number($("#settingBodySize").value),headingFontSize:Number($("#settingHeadingSize").value),sectionFontSize:Number($("#settingSectionSize").value),articleFontSize:Number($("#settingArticleSize").value),newsFontSize:Number($("#settingNewsSize").value),authorFontSize:Number($("#settingAuthorSize").value),authorColor:$("#settingAuthorColor").value};
-    for(const [k,v] of Object.entries(settings)){if(k!=="marqueeText"&&k!=="authorColor"&&(!Number.isFinite(v)||v<10||v>48)){note("#settingsNotice","يرجى إدخال أحجام صحيحة ضمن الحدود الموضحة.");return;}}
+    e.preventDefault();const settings={marqueeText:$("#settingMarquee").value.trim(),marqueeEnabled:$("#settingMarqueeEnabled").checked,marqueeSpeed:Number($("#settingMarqueeSpeed").value),marqueeDirection:$("#settingMarqueeDirection").value,marqueeFontSize:Number($("#settingMarqueeSize").value),bodyFontSize:Number($("#settingBodySize").value),headingFontSize:Number($("#settingHeadingSize").value),sectionFontSize:Number($("#settingSectionSize").value),articleFontSize:Number($("#settingArticleSize").value),newsFontSize:Number($("#settingNewsSize").value),authorFontSize:Number($("#settingAuthorSize").value),authorColor:$("#settingAuthorColor").value,authorWeight:$("#settingAuthorWeight").value};
+    for(const [k,v] of Object.entries(settings)){if(["marqueeText","authorColor","authorWeight","marqueeDirection","marqueeEnabled"].includes(k))continue;const max=k==="marqueeSpeed"?120:48,min=k==="marqueeSpeed"?5:10;if(!Number.isFinite(v)||v<min||v>max){note("#settingsNotice","يرجى إدخال قيم صحيحة ضمن الحدود الموضحة.");return;}}
     const btn=$("#siteSettingsForm button[type=submit]");btn.disabled=true;
     try{const {error}=await client.from("site_settings").upsert({id:"global",settings,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"id"});if(error)throw error;note("#settingsNotice","تم حفظ الإعدادات بنجاح.",false);toast("تم حفظ إعدادات الموقع.");}
     catch(err){note("#settingsNotice","تعذر الحفظ: "+err.message);}finally{btn.disabled=false;}
@@ -120,7 +137,7 @@
   function openEditor(item=null){
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
     $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
-    $("#itemSummary").value=item?.summary||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");$("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");$("#itemMedia").value=item?.media_url||"";
+    $("#itemSummary").value=item?.summary||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");$("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");const rich=$("#itemBodyEditor");if(rich){const raw=String($("#itemBody").value||"");rich.innerHTML=/<[a-z][\s\S]*>/i.test(raw)?sanitizeRichHTML(raw):escapeHTML(raw).replace(/\n/g,"<br>");}$("#itemMedia").value=item?.media_url||"";
     let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
     $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
     $("#bookCoverFile").value="";$("#bookPdfFile").value="";$("#bookWordFile").value="";
@@ -136,7 +153,7 @@
     e.preventDefault();const id=$("#itemId").value;
     const selectedMedia=$("#itemMediaFile").files[0];
     const isBook=$("#itemSection").value==="books";
-    const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:isBook?$("#bookDesc").value.trim():$("#itemSummary").value.trim(),body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
+    syncRichEditor();const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:isBook?$("#bookDesc").value.trim():$("#itemSummary").value.trim(),body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
     if(!payload.title){note("#editorNotice","يرجى كتابة عنوان المادة.");return;}
     const btn=$("#saveItemBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ...";
     try{
@@ -228,6 +245,8 @@
     $("#contentRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(allRecords.find(x=>x.id===edit.dataset.edit));if(del)deleteItem(del.dataset.delete);});
     $("#mediaFile").addEventListener("change",e=>uploadFile(e.target.files[0]));
     $("#siteSettingsForm").addEventListener("submit",saveSiteSettings);
+    $("#itemBodyEditor").addEventListener("input",syncRichEditor);
+    $(".rich-toolbar").addEventListener("click",e=>{const command=e.target.closest("[data-rich-command]"),color=e.target.closest("[data-rich-color]");if(command)runRichCommand(command.dataset.richCommand);if(color)runRichCommand("foreColor",color.dataset.richColor);});
     $("#navigationForm").addEventListener("submit",saveNavigationItem);
     $("#resetNavBtn").addEventListener("click",resetNavigationForm);
     $("#navigationRows").addEventListener("click",e=>{const edit=e.target.closest("[data-nav-edit]"),del=e.target.closest("[data-nav-delete]");if(edit)editNavigationItem(edit.dataset.navEdit);if(del)deleteNavigationItem(del.dataset.navDelete);});
