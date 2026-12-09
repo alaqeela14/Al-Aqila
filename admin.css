@@ -33,3 +33,20 @@
 #navigationView .action-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 9px}#navigationView .action-btn span{font-size:12px}
 
 #settingsView .panel-card{padding:22px}#settingsView .form-field input[type=color]{height:46px;padding:5px;max-width:120px}#settingsView .modal-actions{margin-top:18px}
+
+
+/* محرر النصوص المنسق في لوحة الإدارة */
+.rich-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px;background:#f5f7f3;border:1px solid #dfe6dd;border-bottom:0;border-radius:12px 12px 0 0}
+.rich-toolbar button{min-width:34px;height:34px;border:1px solid #d7dfd6;border-radius:8px;background:#fff;color:#244632;cursor:pointer}
+.rich-toolbar button:hover{border-color:#c9a227;background:#fffaf0}
+.rich-toolbar .rich-color{min-width:22px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cbd3ca}
+.rich-toolbar [data-rich-color="#1e2722"]{background:#1e2722}
+.rich-toolbar [data-rich-color="#1a4d2e"]{background:#1a4d2e}
+.rich-toolbar [data-rich-color="#c9a227"]{background:#c9a227}
+.rich-toolbar [data-rich-color="#9c2f2f"]{background:#9c2f2f}
+.rich-toolbar [data-rich-color="#245a9a"]{background:#245a9a}
+.rich-color-label{font-size:12px;color:#5e6b61}
+.rich-editor{min-height:230px;padding:14px;border:1px solid #d7dfd6;border-radius:0 0 12px 12px;background:#fff;color:#1e2722;line-height:1.9;outline:none;white-space:normal}
+.rich-editor:focus{border-color:#b9952b;box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+.rich-editor:empty:before{content:attr(data-placeholder);color:#9aa39b;pointer-events:none}
+.rich-editor p{margin:0 0 10px}
