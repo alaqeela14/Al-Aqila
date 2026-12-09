@@ -707,7 +707,7 @@ function renderNewsDetail(){
     <article class="news-detail-main">
       <div class="news-detail-meta">
         <span><i class="fa-regular fa-calendar"></i> ${esc(date)}</span>
-        <span><i class="fa-regular fa-user"></i> ${esc(author)}</span>
+        <span class="article-author"><i class="fa-regular fa-user"></i> ${esc(author)}</span>
         <span><i class="fa-solid fa-folder-open"></i> ${esc(category)}</span>
       </div>
       <h1 class="news-detail-title">${esc(title)}</h1>
@@ -1407,7 +1407,7 @@ async function loadManagedSiteContent(){
   try{
     const client = window.supabase.createClient(cfg.url,cfg.anonKey);
     const {data,error} = await client.from("site_content")
-      .select("section,title,summary,body,media_url,item_date,sort_order,created_at")
+      .select("section,title,author_name,summary,body,media_url,item_date,sort_order,created_at")
       .eq("published",true)
       .order("sort_order",{ascending:true})
       .order("created_at",{ascending:false});
@@ -1427,9 +1427,9 @@ async function loadManagedSiteContent(){
       if(text) text.textContent=quote.title||"";
       if(source) source.textContent=quote.summary||"";
     }
-    if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
+    if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,author:x.author_name||"مؤسسة العقيلة",date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
-    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
+    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.author_name||x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.activities?.length) DATA.activities = grouped.activities.map(x=>({icon:"fa-calendar-check",title:x.title,desc:x.summary||x.body||""}));
