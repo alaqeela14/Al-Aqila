@@ -480,6 +480,7 @@ function renderRichContent(value){
     if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue||"");
     if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
     const tag=node.tagName,children=Array.from(node.childNodes).map(clean);
+    if(tag==="FONT"){const color=node.getAttribute("color")||"";const span=document.createElement("span");if(/^#[0-9a-f]{6}$/i.test(color))span.style.color=color;children.forEach(x=>span.appendChild(x));return span;}
     if(!allowed.has(tag)){const f=document.createDocumentFragment();children.forEach(x=>f.appendChild(x));return f;}
     const el=document.createElement(tag.toLowerCase());
     if(tag==="SPAN"){const color=node.style.color||"";if(/^#[0-9a-f]{6}$/i.test(color))el.style.color=color;}
