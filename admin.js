@@ -17,6 +17,7 @@
       if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
       const tag=node.tagName;
       const children=Array.from(node.childNodes).map(clean);
+      if(tag==="FONT"){const color=node.getAttribute("color")||"";const span=document.createElement("span");if(/^#[0-9a-f]{6}$/i.test(color))span.style.color=color;children.forEach(x=>span.appendChild(x));return span;}
       if(!allowed.has(tag)){const fragment=document.createDocumentFragment();children.forEach(x=>fragment.appendChild(x));return fragment;}
       const el=document.createElement(tag.toLowerCase());
       if(tag==="SPAN"){const color=node.style.color||"";if(/^#[0-9a-f]{6}$/i.test(color))el.style.color=color;}
@@ -136,7 +137,7 @@
   }
   function openEditor(item=null){
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
-    $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";$("#itemAuthor").value=item?.author_name||"";
+    $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";$("#itemAuthor").value=item?.author_name||(item?.section==="articles"?item?.summary:"")||"";
     $("#itemSummary").value=item?.summary||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");$("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");const rich=$("#itemBodyEditor");if(rich){const raw=String($("#itemBody").value||"");rich.innerHTML=/<[a-z][\s\S]*>/i.test(raw)?sanitizeRichHTML(raw):escapeHTML(raw).replace(/\n/g,"<br>");}$("#itemMedia").value=item?.media_url||"";
     let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
     $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
