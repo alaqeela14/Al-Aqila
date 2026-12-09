@@ -664,7 +664,7 @@ function openArticleDetails(item){
   $("#detailsTitle").textContent = item.title || "بحث ومقال";
   setActiveDetail(item.title,body);
   const attachment = item.url ? `<p class="news-detail-file"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> فتح المرفق</a></p>` : "";
-  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${renderRichContent(body)}</div>` + attachment;
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + (item.author ? `<p class="article-author">${esc(item.author)}</p>` : "") + `<div class="detail-action-content">${renderRichContent(body)}</div>` + attachment;
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
@@ -1242,6 +1242,12 @@ document.addEventListener("click", e => {
   if(e.target.closest("#detailsOk")){ closeDetails(); return; }
 
   if(e.target.id === "searchPanel"){ closeSearch(); return; }
+});
+
+/* إغلاق درج التنقل عند النقر خارج القائمة */
+document.addEventListener("click",e=>{
+  const nav=$("#mainNav"),button=$("#menuToggle");
+  if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!button?.contains(e.target))toggleMenu(false);
 });
 
 /* ===== البحث الحي (debounced) ===== */
