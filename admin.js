@@ -78,6 +78,18 @@
     }catch(err){toast("تعذر حذف القسم: "+err.message);}
   }
 
+  async function loadSiteSettings(){
+    const {data,error}=await client.from("site_settings").select("settings").eq("id","global").maybeSingle();if(error)throw error;
+    const s=data?.settings||{};$("#settingMarquee").value=s.marqueeText||"";$("#settingBodySize").value=s.bodyFontSize??14;$("#settingHeadingSize").value=s.headingFontSize??28;$("#settingSectionSize").value=s.sectionFontSize??18;$("#settingArticleSize").value=s.articleFontSize??16;$("#settingNewsSize").value=s.newsFontSize??15;$("#settingAuthorSize").value=s.authorFontSize??13;$("#settingAuthorColor").value=s.authorColor||"#68716b";
+  }
+  async function saveSiteSettings(e){
+    e.preventDefault();const settings={marqueeText:$("#settingMarquee").value.trim(),bodyFontSize:Number($("#settingBodySize").value),headingFontSize:Number($("#settingHeadingSize").value),sectionFontSize:Number($("#settingSectionSize").value),articleFontSize:Number($("#settingArticleSize").value),newsFontSize:Number($("#settingNewsSize").value),authorFontSize:Number($("#settingAuthorSize").value),authorColor:$("#settingAuthorColor").value};
+    for(const [k,v] of Object.entries(settings)){if(k!=="marqueeText"&&k!=="authorColor"&&(!Number.isFinite(v)||v<10||v>48)){note("#settingsNotice","يرجى إدخال أحجام صحيحة ضمن الحدود الموضحة.");return;}}
+    const btn=$("#siteSettingsForm button[type=submit]");btn.disabled=true;
+    try{const {error}=await client.from("site_settings").upsert({id:"global",settings,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"id"});if(error)throw error;note("#settingsNotice","تم حفظ الإعدادات بنجاح.",false);toast("تم حفظ إعدادات الموقع.");}
+    catch(err){note("#settingsNotice","تعذر الحفظ: "+err.message);}finally{btn.disabled=false;}
+  }
+
   async function loadAll(){
     const {data,error}=await client.from("site_content").select("*").order("created_at",{ascending:false});
     if(error) throw error;
@@ -184,7 +196,7 @@
   }
   const $$=(s)=>Array.from(document.querySelectorAll(s));
   function showOverview(){
-    $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);show($("#navigationView"),false);
+    $("#pageHeading").textContent="الرئيسية";show($("#overviewView"),true);show($("#contentView"),false);show($("#mediaView"),false);show($("#navigationView"),false);show($("#settingsView"),false);
     $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.section==="overview"));
   }
   async function enter(user){
@@ -201,11 +213,12 @@
     $$(".nav-item").forEach(b=>b.addEventListener("click",()=>{
       const section=b.dataset.section;
       if(section==="overview")showOverview();
-      else if(section==="media"||section==="navigation"){
-        show($("#overviewView"),false);show($("#contentView"),false);show($("#mediaView"),section==="media");show($("#navigationView"),section==="navigation");
-        $("#pageHeading").textContent=section==="media"?"الملفات والصور":"إدارة أقسام القائمة";
+      else if(section==="media"||section==="navigation"||section==="settings"){
+        show($("#overviewView"),false);show($("#contentView"),false);show($("#mediaView"),section==="media");show($("#navigationView"),section==="navigation");show($("#settingsView"),section==="settings");
+        $("#pageHeading").textContent=section==="media"?"الملفات والصور":section==="settings"?"إعدادات وتصميم الموقع":"إدارة أقسام القائمة";
         $$(".nav-item").forEach(x=>x.classList.toggle("active",x===b));
         if(section==="navigation")loadNavigation().catch(err=>note("#navNotice",err.message));
+        if(section==="settings")loadSiteSettings().catch(err=>note("#settingsNotice","تعذر تحميل الإعدادات: "+err.message));
       }else setSection(section);
       $("#sidebar").classList.remove("open");
     }));
@@ -214,6 +227,7 @@
     $("#contentForm").addEventListener("submit",saveItem);$("#itemSection").addEventListener("change",updateEditorLabels);$("#contentSearch").addEventListener("input",renderRows);$("#statusFilter").addEventListener("change",renderRows);
     $("#contentRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(allRecords.find(x=>x.id===edit.dataset.edit));if(del)deleteItem(del.dataset.delete);});
     $("#mediaFile").addEventListener("change",e=>uploadFile(e.target.files[0]));
+    $("#siteSettingsForm").addEventListener("submit",saveSiteSettings);
     $("#navigationForm").addEventListener("submit",saveNavigationItem);
     $("#resetNavBtn").addEventListener("click",resetNavigationForm);
     $("#navigationRows").addEventListener("click",e=>{const edit=e.target.closest("[data-nav-edit]"),del=e.target.closest("[data-nav-delete]");if(edit)editNavigationItem(edit.dataset.navEdit);if(del)deleteNavigationItem(del.dataset.navDelete);});
