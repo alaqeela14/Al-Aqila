@@ -136,7 +136,7 @@
   }
   function openEditor(item=null){
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
-    $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
+    $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";$("#itemAuthor").value=item?.author_name||"";
     $("#itemSummary").value=item?.summary||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");$("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");const rich=$("#itemBodyEditor");if(rich){const raw=String($("#itemBody").value||"");rich.innerHTML=/<[a-z][\s\S]*>/i.test(raw)?sanitizeRichHTML(raw):escapeHTML(raw).replace(/\n/g,"<br>");}$("#itemMedia").value=item?.media_url||"";
     let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
     $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
@@ -153,7 +153,7 @@
     e.preventDefault();const id=$("#itemId").value;
     const selectedMedia=$("#itemMediaFile").files[0];
     const isBook=$("#itemSection").value==="books";
-    syncRichEditor();const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:isBook?$("#bookDesc").value.trim():$("#itemSummary").value.trim(),body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
+    syncRichEditor();const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,author_name:$("#itemAuthor").value.trim(),summary:isBook?$("#bookDesc").value.trim():$("#itemSummary").value.trim(),body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
     if(!payload.title){note("#editorNotice","يرجى كتابة عنوان المادة.");return;}
     const btn=$("#saveItemBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ...";
     try{
