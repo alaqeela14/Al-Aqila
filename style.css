@@ -1350,3 +1350,12 @@ body.content-view .header-center{
 }
 .social-strip .header-socials a{width:18px;height:18px;flex:0 0 18px;font-size:8px}
 @media(max-width:680px){.social-strip .header-socials a{width:17px;height:17px;flex-basis:17px;font-size:8px}}
+
+
+/* ربط أحجام الخطوط العامة بإعدادات لوحة التحكم */
+body{font-size:var(--site-body-size,14px)}
+.section-title{font-size:var(--site-section-size,18px)}
+.details-dialog h2,.news-detail-title{font-size:var(--site-heading-size,28px)}
+.detail-action-content{font-size:var(--site-article-size,16px);line-height:1.95}
+.news-detail-copy{font-size:var(--site-news-size,15px);line-height:1.9}
+.article-author{font-size:var(--site-author-size,13px)!important;color:var(--site-author-color,var(--muted))!important}
