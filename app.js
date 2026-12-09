@@ -471,6 +471,22 @@ function esc(value){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   }[m]));
 }
+function renderRichContent(value){
+  const source=String(value??"");
+  if(!/<[a-z][\s\S]*>/i.test(source))return esc(source).replace(/\n/g,"<br>");
+  const doc=new DOMParser().parseFromString(source,"text/html");
+  const allowed=new Set(["P","BR","STRONG","B","EM","I","U","SPAN","DIV"]);
+  function clean(node){
+    if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue||"");
+    if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+    const tag=node.tagName,children=Array.from(node.childNodes).map(clean);
+    if(!allowed.has(tag)){const f=document.createDocumentFragment();children.forEach(x=>f.appendChild(x));return f;}
+    const el=document.createElement(tag.toLowerCase());
+    if(tag==="SPAN"){const color=node.style.color||"";if(/^#[0-9a-f]{6}$/i.test(color))el.style.color=color;}
+    children.forEach(x=>el.appendChild(x));return el;
+  }
+  const out=document.createElement("div");Array.from(doc.body.childNodes).map(clean).forEach(x=>out.appendChild(x));return out.innerHTML;
+}
 
 /* ===== Toast (إشعار مرئي) ===== */
 function showToast(msg){
@@ -647,7 +663,7 @@ function openArticleDetails(item){
   $("#detailsTitle").textContent = item.title || "بحث ومقال";
   setActiveDetail(item.title,body);
   const attachment = item.url ? `<p class="news-detail-file"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> فتح المرفق</a></p>` : "";
-  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${esc(body)}</div>` + attachment;
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${renderRichContent(body)}</div>` + attachment;
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
@@ -697,7 +713,7 @@ function renderNewsDetail(){
       <h1 class="news-detail-title">${esc(title)}</h1>
       ${detailToolbarMarkup()}
       ${media}
-      <div class="news-detail-copy">${esc(content).replace(/\n/g,"<br>")}</div>
+      <div class="news-detail-copy">${renderRichContent(content)}</div>
     </article>
     <aside class="news-detail-sidebar" aria-label="أخبار ذات صلة">
       <h2><i class="fa-regular fa-newspaper"></i> أخبار ذات صلة</h2>
@@ -711,7 +727,7 @@ function openNewsDetails(item){
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
   setActiveDetail(item.title || "تفاصيل الخبر", item.body || item.desc || "");
   const summary = "";
-  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\n/g,"<br>")}</p></div>` : "";
+  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><div class="news-detail-copy">${renderRichContent(item.body)}</div></div>` : "";
   let media = "";
   if(item.url){
     const url = esc(item.url);
@@ -1373,8 +1389,16 @@ function applyManagedSiteSettings(settings){
  const root=document.documentElement;
  const vars={bodyFontSize:"--site-body-size",headingFontSize:"--site-heading-size",sectionFontSize:"--site-section-size",articleFontSize:"--site-article-size",newsFontSize:"--site-news-size",authorFontSize:"--site-author-size"};
  Object.entries(vars).forEach(([k,v])=>{const n=Number(settings[k]);if(Number.isFinite(n)&&n>=10&&n<=48)root.style.setProperty(v,n+"px");});
- if(settings.authorColor)root.style.setProperty("--site-author-color",settings.authorColor);
- if(typeof settings.marqueeText==="string"&&settings.marqueeText.trim()){const t=document.querySelector(".marquee-track");if(t)t.textContent=settings.marqueeText.trim()+"   —   "+settings.marqueeText.trim();}
+ if(settings.authorColor&&/^#[0-9a-f]{6}$/i.test(settings.authorColor))root.style.setProperty("--site-author-color",settings.authorColor);
+ root.style.setProperty("--site-author-weight",settings.authorWeight==="700"?"700":"400");
+ const marquee=document.querySelector(".marquee"),track=document.querySelector(".marquee-track");
+ if(track){
+   if(typeof settings.marqueeText==="string"&&settings.marqueeText.trim())track.textContent=settings.marqueeText.trim()+"   —   "+settings.marqueeText.trim();
+   marquee?.classList.toggle("marquee-disabled",settings.marqueeEnabled===false);
+   const speed=Number(settings.marqueeSpeed);if(Number.isFinite(speed)&&speed>=5&&speed<=120)root.style.setProperty("--site-marquee-duration",speed+"s");
+   const size=Number(settings.marqueeFontSize);if(Number.isFinite(size)&&size>=10&&size<=32)root.style.setProperty("--site-marquee-size",size+"px");
+   track.style.animationDirection=settings.marqueeDirection==="right"?"reverse":"normal";
+ }
 }
 
 async function loadManagedSiteContent(){
