@@ -181,4 +181,4 @@ drop policy if exists "admins_write_site_settings" on public.site_settings;
 create policy "admins_write_site_settings" on public.site_settings for all to authenticated
 using (exists(select 1 from public.admin_users a where a.user_id=auth.uid() and a.active=true))
 with check (exists(select 1 from public.admin_users a where a.user_id=auth.uid() and a.active=true));
-insert into public.site_settings(id,settings) values('global','{"marqueeText":"اللهم صل على محمد وآل محمد، وعجل فرجهم","bodyFontSize":14,"headingFontSize":28,"sectionFontSize":18,"articleFontSize":16,"newsFontSize":15,"authorFontSize":13,"authorColor":"#68716b"}'::jsonb) on conflict(id) do nothing;
+insert into public.site_settings(id,settings) values('global','{"marqueeText":"اللهم صل على محمد وآل محمد، وعجل فرجهم","marqueeEnabled":true,"marqueeSpeed":30,"marqueeDirection":"left","marqueeFontSize":15,"bodyFontSize":14,"headingFontSize":28,"sectionFontSize":18,"articleFontSize":16,"newsFontSize":15,"authorFontSize":13,"authorColor":"#68716b","authorWeight":"400"}'::jsonb) on conflict(id) do nothing;
