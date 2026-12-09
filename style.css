@@ -1339,3 +1339,31 @@ body.content-view .header-center{
 }
 
 .nav-empty{display:block;color:#cbd8ce;font-size:11px;padding:9px 12px}
+
+
+/* تعديلات واجهة الجوال المعتمدة */
+@media(max-width:900px){
+ .main-nav{display:none;position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(82vw,320px);height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:76px 14px 24px;background:linear-gradient(180deg,var(--green-950),#0c2419);border-left:1px solid rgba(201,162,39,.35);border-radius:0 0 0 18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.48),-12px 0 32px rgba(0,0,0,.22)}
+ .main-nav.open{display:flex}
+ .social-strip .menu-toggle{position:relative;z-index:130}
+ .main-nav .nav-link,.main-nav .nav-group{flex:0 0 auto}
+}
+.social-strip .header-socials a{width:18px;height:18px;flex:0 0 18px;font-size:8px}
+@media(max-width:680px){.social-strip .header-socials a{width:17px;height:17px;flex-basis:17px;font-size:8px}}
+
+
+/* ربط أحجام الخطوط العامة بإعدادات لوحة التحكم */
+body{font-size:var(--site-body-size,14px)}
+.section-title{font-size:var(--site-section-size,18px)}
+.details-dialog h2,.news-detail-title{font-size:var(--site-heading-size,28px)}
+.detail-action-content{font-size:var(--site-article-size,16px);line-height:1.95}
+.news-detail-copy{font-size:var(--site-news-size,15px);line-height:1.9}
+.article-author{font-size:var(--site-author-size,13px)!important;color:var(--site-author-color,var(--muted))!important}
+
+
+/* إعدادات التصميم الإضافية من لوحة الإدارة */
+.marquee-track{font-size:var(--site-marquee-size,15px);animation-duration:var(--site-marquee-duration,30s)}
+.marquee.marquee-disabled{display:none}
+.article-author{font-weight:var(--site-author-weight,400)!important}
+.detail-action-content p,.news-detail-copy p{margin:0 0 1em}
+.detail-action-content p:last-child,.news-detail-copy p:last-child{margin-bottom:0}

@@ -471,6 +471,23 @@ function esc(value){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   }[m]));
 }
+function renderRichContent(value){
+  const source=String(value??"");
+  if(!/<[a-z][\s\S]*>/i.test(source))return esc(source).replace(/\n/g,"<br>");
+  const doc=new DOMParser().parseFromString(source,"text/html");
+  const allowed=new Set(["P","BR","STRONG","B","EM","I","U","SPAN","DIV"]);
+  function clean(node){
+    if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue||"");
+    if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+    const tag=node.tagName,children=Array.from(node.childNodes).map(clean);
+    if(tag==="FONT"){const color=node.getAttribute("color")||"";const span=document.createElement("span");if(/^#[0-9a-f]{6}$/i.test(color))span.style.color=color;children.forEach(x=>span.appendChild(x));return span;}
+    if(!allowed.has(tag)){const f=document.createDocumentFragment();children.forEach(x=>f.appendChild(x));return f;}
+    const el=document.createElement(tag.toLowerCase());
+    if(tag==="SPAN"){const color=node.style.color||"";if(/^#[0-9a-f]{6}$/i.test(color))el.style.color=color;}
+    children.forEach(x=>el.appendChild(x));return el;
+  }
+  const out=document.createElement("div");Array.from(doc.body.childNodes).map(clean).forEach(x=>out.appendChild(x));return out.innerHTML;
+}
 
 /* ===== Toast (إشعار مرئي) ===== */
 function showToast(msg){
@@ -647,7 +664,7 @@ function openArticleDetails(item){
   $("#detailsTitle").textContent = item.title || "بحث ومقال";
   setActiveDetail(item.title,body);
   const attachment = item.url ? `<p class="news-detail-file"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-paperclip"></i> فتح المرفق</a></p>` : "";
-  $("#detailsBody").innerHTML = detailToolbarMarkup() + `<div class="detail-action-content">${esc(body)}</div>` + attachment;
+  $("#detailsBody").innerHTML = detailToolbarMarkup() + (item.author ? `<p class="article-author">${esc(item.author)}</p>` : "") + `<div class="detail-action-content">${renderRichContent(body)}</div>` + attachment;
   $("#detailsPanel").classList.add("open");
   $("#detailsPanel").setAttribute("aria-hidden","false");
   document.body.classList.add("no-scroll");
@@ -691,13 +708,13 @@ function renderNewsDetail(){
     <article class="news-detail-main">
       <div class="news-detail-meta">
         <span><i class="fa-regular fa-calendar"></i> ${esc(date)}</span>
-        <span><i class="fa-regular fa-user"></i> ${esc(author)}</span>
+        <span class="article-author"><i class="fa-regular fa-user"></i> ${esc(author)}</span>
         <span><i class="fa-solid fa-folder-open"></i> ${esc(category)}</span>
       </div>
       <h1 class="news-detail-title">${esc(title)}</h1>
       ${detailToolbarMarkup()}
       ${media}
-      <div class="news-detail-copy">${esc(content).replace(/\n/g,"<br>")}</div>
+      <div class="news-detail-copy">${renderRichContent(content)}</div>
     </article>
     <aside class="news-detail-sidebar" aria-label="أخبار ذات صلة">
       <h2><i class="fa-regular fa-newspaper"></i> أخبار ذات صلة</h2>
@@ -711,7 +728,7 @@ function openNewsDetails(item){
   $("#detailsTitle").textContent = item.title || "تفاصيل الخبر";
   setActiveDetail(item.title || "تفاصيل الخبر", item.body || item.desc || "");
   const summary = "";
-  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><p>${esc(item.body).replace(/\n/g,"<br>")}</p></div>` : "";
+  const body = item.body ? `<div class="news-detail-body"><strong>نص الخبر</strong><div class="news-detail-copy">${renderRichContent(item.body)}</div></div>` : "";
   let media = "";
   if(item.url){
     const url = esc(item.url);
@@ -957,7 +974,7 @@ function renderArticles(){
     <article class="card news-card card-hover" data-article-index="${index}" tabindex="0" role="button" aria-label="قراءة: ${esc(item.title)}">
       <div class="meta"><i class="fa-solid fa-file-lines"></i><span>بحث ومقال</span></div>
       <h3>${esc(item.title)}</h3>
-      <p>${esc(item.author || "مؤسسة العقيلة")}</p>
+      <p class="article-author">${esc(item.author || "مؤسسة العقيلة")}</p>
       <span class="read-more">قراءة المقال <i class="fa-solid fa-arrow-left"></i></span>
     </article>
   `).join("") || '<div class="card empty">لا توجد بحوث أو مقالات منشورة حالياً.</div>';
@@ -1227,6 +1244,12 @@ document.addEventListener("click", e => {
   if(e.target.id === "searchPanel"){ closeSearch(); return; }
 });
 
+/* إغلاق درج التنقل عند النقر خارج القائمة */
+document.addEventListener("click",e=>{
+  const nav=$("#mainNav"),button=$("#menuToggle");
+  if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!button?.contains(e.target))toggleMenu(false);
+});
+
 /* ===== البحث الحي (debounced) ===== */
 document.addEventListener("input", e => {
   if(e.target.id === "searchInput"){
@@ -1327,7 +1350,7 @@ function init(){
   setInterval(updateDates, 1000);
   initTheme();
   initContactForm();
-  initToTop();
+  // زر العودة إلى الأعلى أزيل بناءً على طلب إدارة الموقع.
 
   const initialHash = location.hash.substring(1);
   if(initialHash && document.getElementById(initialHash) && initialHash !== "page-home"){
@@ -1369,17 +1392,35 @@ function renderManagedNavigation(items){
   }).join("");
 }
 
+function applyManagedSiteSettings(settings){
+ const root=document.documentElement;
+ const vars={bodyFontSize:"--site-body-size",headingFontSize:"--site-heading-size",sectionFontSize:"--site-section-size",articleFontSize:"--site-article-size",newsFontSize:"--site-news-size",authorFontSize:"--site-author-size"};
+ Object.entries(vars).forEach(([k,v])=>{const n=Number(settings[k]);if(Number.isFinite(n)&&n>=10&&n<=48)root.style.setProperty(v,n+"px");});
+ if(settings.authorColor&&/^#[0-9a-f]{6}$/i.test(settings.authorColor))root.style.setProperty("--site-author-color",settings.authorColor);
+ root.style.setProperty("--site-author-weight",settings.authorWeight==="700"?"700":"400");
+ const marquee=document.querySelector(".marquee"),track=document.querySelector(".marquee-track");
+ if(track){
+   if(typeof settings.marqueeText==="string"&&settings.marqueeText.trim())track.textContent=settings.marqueeText.trim()+"   —   "+settings.marqueeText.trim();
+   marquee?.classList.toggle("marquee-disabled",settings.marqueeEnabled===false);
+   const speed=Number(settings.marqueeSpeed);if(Number.isFinite(speed)&&speed>=5&&speed<=120)root.style.setProperty("--site-marquee-duration",speed+"s");
+   const size=Number(settings.marqueeFontSize);if(Number.isFinite(size)&&size>=10&&size<=32)root.style.setProperty("--site-marquee-size",size+"px");
+   track.style.animationDirection=settings.marqueeDirection==="right"?"reverse":"normal";
+ }
+}
+
 async function loadManagedSiteContent(){
   const cfg = window.SUPABASE_CONFIG || {};
   if(!window.supabase || !cfg.url || !cfg.anonKey || cfg.url.includes("YOUR_") || cfg.anonKey.includes("YOUR_")) return;
   try{
     const client = window.supabase.createClient(cfg.url,cfg.anonKey);
     const {data,error} = await client.from("site_content")
-      .select("section,title,summary,body,media_url,item_date,sort_order,created_at")
+      .select("section,title,author_name,summary,body,media_url,item_date,sort_order,created_at")
       .eq("published",true)
       .order("sort_order",{ascending:true})
       .order("created_at",{ascending:false});
     if(error) throw error;
+    const {data:siteSettings}=await client.from("site_settings").select("settings").eq("id","global").maybeSingle();
+    if(siteSettings?.settings) applyManagedSiteSettings(siteSettings.settings);
     const {data:menuItems,error:menuError}=await client.from("navigation_items").select("id,title,target,parent_id,sort_order,is_visible").eq("is_visible",true).order("sort_order",{ascending:true});
     if(!menuError)renderManagedNavigation(menuItems||[]);
     const grouped = {};
@@ -1393,9 +1434,9 @@ async function loadManagedSiteContent(){
       if(text) text.textContent=quote.title||"";
       if(source) source.textContent=quote.summary||"";
     }
-    if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
+    if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,author:x.author_name||"مؤسسة العقيلة",date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
-    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
+    if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.author_name||x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
     if(grouped.lectures?.length) DATA.lessons = grouped.lectures.map(x=>x.title);
     if(grouped.projects?.length) DATA.projects = grouped.projects.map(x=>({icon:"fa-seedling",title:x.title,desc:x.summary||x.body||""}));
     if(grouped.activities?.length) DATA.activities = grouped.activities.map(x=>({icon:"fa-calendar-check",title:x.title,desc:x.summary||x.body||""}));

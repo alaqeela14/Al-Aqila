@@ -52,6 +52,7 @@
         <button class="nav-item" data-section="quote"><i class="fa-solid fa-quote-right"></i> كلام المعصوم عليه السلام</button>
         <button class="nav-item" data-section="navigation"><i class="fa-solid fa-list-tree"></i> إدارة أقسام القائمة</button>
         <button class="nav-item" data-section="media"><i class="fa-solid fa-images"></i> الملفات والصور</button>
+        <button class="nav-item" data-section="settings"><i class="fa-solid fa-sliders"></i> إعدادات وتصميم الموقع</button>
       </nav>
       <div class="side-bottom"><a href="./" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> عرض الموقع</a><button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button></div>
     </aside>
@@ -100,6 +101,25 @@
         <div class="panel-card table-card"><div class="table-wrap"><table><thead><tr><th>اسم القسم</th><th>المستوى</th><th>الصفحة</th><th>الترتيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="navigationRows"><tr><td colspan="6" class="empty-state">جارٍ تحميل الأقسام...</td></tr></tbody></table></div></div>
       </section>
 
+      <section class="view hidden" id="settingsView">
+        <div class="content-toolbar"><div><h3>إعدادات وتصميم الموقع</h3><p>التحكم العام بأحجام النصوص والشريط المتحرك.</p></div></div>
+        <div class="panel-card"><form id="siteSettingsForm"><div class="form-grid">
+          <div class="form-field wide"><label for="settingMarquee">نص الشريط المتحرك</label><textarea id="settingMarquee" rows="3" placeholder="اكتب النص الذي يظهر في الشريط المتحرك"></textarea></div>
+          <div class="form-field"><label><input id="settingMarqueeEnabled" type="checkbox" checked> تشغيل الشريط المتحرك</label></div>
+          <div class="form-field"><label for="settingMarqueeSpeed">سرعة الشريط (بالثواني)</label><input id="settingMarqueeSpeed" type="number" min="5" max="120" value="30"></div>
+          <div class="form-field"><label for="settingMarqueeDirection">اتجاه الحركة</label><select id="settingMarqueeDirection"><option value="left">من اليمين إلى اليسار</option><option value="right">من اليسار إلى اليمين</option></select></div>
+          <div class="form-field"><label for="settingMarqueeSize">حجم خط الشريط (px)</label><input id="settingMarqueeSize" type="number" min="10" max="32" value="15"></div>
+          <div class="form-field"><label for="settingAuthorWeight">سماكة اسم صاحب المادة</label><select id="settingAuthorWeight"><option value="400">عادي</option><option value="700">عريض</option></select></div>
+          <div class="form-field"><label for="settingBodySize">حجم النصوص العامة (px)</label><input id="settingBodySize" type="number" min="10" max="24" value="14"></div>
+          <div class="form-field"><label for="settingHeadingSize">حجم عناوين الصفحات (px)</label><input id="settingHeadingSize" type="number" min="16" max="48" value="28"></div>
+          <div class="form-field"><label for="settingSectionSize">حجم عناوين الأقسام (px)</label><input id="settingSectionSize" type="number" min="12" max="36" value="18"></div>
+          <div class="form-field"><label for="settingArticleSize">حجم نصوص المقالات والبحوث (px)</label><input id="settingArticleSize" type="number" min="10" max="32" value="16"></div>
+          <div class="form-field"><label for="settingNewsSize">حجم نصوص الأخبار (px)</label><input id="settingNewsSize" type="number" min="10" max="32" value="15"></div>
+          <div class="form-field"><label for="settingAuthorSize">حجم اسم صاحب المادة (px)</label><input id="settingAuthorSize" type="number" min="10" max="28" value="13"></div>
+          <div class="form-field"><label for="settingAuthorColor">لون اسم صاحب المادة</label><input id="settingAuthorColor" type="color" value="#68716b"></div>
+        </div><div class="modal-actions"><button class="primary-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button></div><p class="notice" id="settingsNotice" role="status"></p></form></div>
+      </section>
+
       <section class="view hidden" id="mediaView">
         <div class="content-toolbar"><div><h3>الملفات والصور</h3><p>رفع ملفات الوسائط إلى مساحة التخزين المرتبطة بالموقع</p></div></div>
         <div class="panel-card upload-card"><label class="upload-zone" for="mediaFile"><i class="fa-solid fa-cloud-arrow-up"></i><strong>اختر صورة أو ملفاً لرفعه</strong><span>سيظهر رابط الملف بعد اكتمال الرفع</span><input id="mediaFile" type="file" accept="image/*,.pdf,.mp3,.mp4"></label><p class="notice" id="uploadNotice"></p><div id="uploadedFiles"></div></div>
@@ -116,8 +136,25 @@
           <div class="form-field wide"><label for="itemTitle">العنوان *</label><textarea id="itemTitle" required rows="4" maxlength="180" placeholder="عنوان المادة"></textarea></div>
           <div class="form-field"><label for="itemSection">القسم *</label><select id="itemSection" required><option value="news">الأخبار والنشاطات</option><option value="books">مكتبة المؤسسة</option><option value="articles">بحوث ومقالات</option><option value="lectures">الدروس والمحاضرات</option><option value="projects">المشاريع</option><option value="activities">الأنشطة</option><option value="series">السلاسل</option><option value="topics">الموضوعات</option><option value="quote">كلام المعصوم عليه السلام</option></select></div>
           <div class="form-field"><label for="itemDate">التاريخ</label><input id="itemDate" type="date"></div>
+          <div class="form-field"><label for="itemAuthor">اسم الكاتب أو الباحث</label><input id="itemAuthor" maxlength="160" placeholder="اسم صاحب المادة"></div>
           <div class="form-field wide"><label id="summaryLabel" for="itemSummary">موجز الخبر</label><textarea id="itemSummary" rows="3" maxlength="1200" placeholder="اكتب موجزاً مختصراً عن الخبر"></textarea></div>
-          <div class="form-field wide"><label id="bodyLabel" for="itemBody">نص الخبر</label><textarea id="itemBody" rows="8" placeholder="اكتب نص الخبر الكامل هنا"></textarea></div>
+          <div class="form-field wide"><label id="bodyLabel" for="itemBody">نص الخبر</label>
+            <div class="rich-toolbar" role="toolbar" aria-label="تنسيق النص">
+              <button type="button" data-rich-command="bold" title="عريض"><i class="fa-solid fa-bold"></i></button>
+              <button type="button" data-rich-command="italic" title="مائل"><i class="fa-solid fa-italic"></i></button>
+              <button type="button" data-rich-command="underline" title="تحته خط"><i class="fa-solid fa-underline"></i></button>
+              <span class="rich-color-label">لون النص:</span>
+              <button type="button" class="rich-color" data-rich-color="#1e2722" aria-label="اللون الأصلي"></button>
+              <button type="button" class="rich-color" data-rich-color="#1a4d2e" aria-label="أخضر"></button>
+              <button type="button" class="rich-color" data-rich-color="#c9a227" aria-label="ذهبي"></button>
+              <button type="button" class="rich-color" data-rich-color="#9c2f2f" aria-label="أحمر داكن"></button>
+              <button type="button" class="rich-color" data-rich-color="#245a9a" aria-label="أزرق"></button>
+              <button type="button" data-rich-command="removeFormat" title="إزالة التنسيق"><i class="fa-solid fa-eraser"></i></button>
+            </div>
+            <div id="itemBodyEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="محتوى المادة" data-placeholder="اكتب نص المادة وحدد أي جزء لتغيير لونه أو تنسيقه"></div>
+            <textarea id="itemBody" rows="8" hidden></textarea>
+            <small class="field-hint">حدّد كلمة أو جملة أو فقرة ثم اختر التنسيق أو اللون المناسب.</small>
+          </div>
                     <div id="bookFields" class="form-field wide hidden"><div class="form-grid">
 <div class="form-field"><label for="bookAuthor">اسم المؤلف</label><input id="bookAuthor" placeholder="اسم المؤلف"></div>
 <div class="form-field"><label for="bookCategory">تصنيف الكتاب</label><input id="bookCategory" placeholder="مثلاً: ديني، فكري، ثقافي"></div>
