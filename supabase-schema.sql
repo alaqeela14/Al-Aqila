@@ -15,6 +15,7 @@ create table if not exists public.site_content (
   id uuid primary key default gen_random_uuid(),
   section text not null check (section in ('news','books','articles','lectures','projects','activities','series','topics','quote')),
   title text not null,
+  author_name text not null default '',
   summary text not null default '',
   body text not null default '',
   media_url text not null default '',
