@@ -246,6 +246,7 @@
     $("#mediaFile").addEventListener("change",e=>uploadFile(e.target.files[0]));
     $("#siteSettingsForm").addEventListener("submit",saveSiteSettings);
     $("#itemBodyEditor").addEventListener("input",syncRichEditor);
+    $(".rich-toolbar").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault();});
     $(".rich-toolbar").addEventListener("click",e=>{const command=e.target.closest("[data-rich-command]"),color=e.target.closest("[data-rich-color]");if(command)runRichCommand(command.dataset.richCommand);if(color)runRichCommand("foreColor",color.dataset.richColor);});
     $("#navigationForm").addEventListener("submit",saveNavigationItem);
     $("#resetNavBtn").addEventListener("click",resetNavigationForm);
