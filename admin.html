@@ -52,6 +52,7 @@
         <button class="nav-item" data-section="quote"><i class="fa-solid fa-quote-right"></i> كلام المعصوم عليه السلام</button>
         <button class="nav-item" data-section="navigation"><i class="fa-solid fa-list-tree"></i> إدارة أقسام القائمة</button>
         <button class="nav-item" data-section="media"><i class="fa-solid fa-images"></i> الملفات والصور</button>
+        <button class="nav-item" data-section="settings"><i class="fa-solid fa-sliders"></i> إعدادات وتصميم الموقع</button>
       </nav>
       <div class="side-bottom"><a href="./" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> عرض الموقع</a><button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button></div>
     </aside>
@@ -98,6 +99,20 @@
           <p class="notice" id="navNotice" role="status"></p>
         </form></div>
         <div class="panel-card table-card"><div class="table-wrap"><table><thead><tr><th>اسم القسم</th><th>المستوى</th><th>الصفحة</th><th>الترتيب</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="navigationRows"><tr><td colspan="6" class="empty-state">جارٍ تحميل الأقسام...</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view hidden" id="settingsView">
+        <div class="content-toolbar"><div><h3>إعدادات وتصميم الموقع</h3><p>التحكم العام بأحجام النصوص والشريط المتحرك.</p></div></div>
+        <div class="panel-card"><form id="siteSettingsForm"><div class="form-grid">
+          <div class="form-field wide"><label for="settingMarquee">نص الشريط المتحرك</label><textarea id="settingMarquee" rows="3"></textarea></div>
+          <div class="form-field"><label for="settingBodySize">حجم النصوص العامة (px)</label><input id="settingBodySize" type="number" min="10" max="24" value="14"></div>
+          <div class="form-field"><label for="settingHeadingSize">حجم عناوين الصفحات (px)</label><input id="settingHeadingSize" type="number" min="16" max="48" value="28"></div>
+          <div class="form-field"><label for="settingSectionSize">حجم عناوين الأقسام (px)</label><input id="settingSectionSize" type="number" min="12" max="36" value="18"></div>
+          <div class="form-field"><label for="settingArticleSize">حجم نصوص المقالات والبحوث (px)</label><input id="settingArticleSize" type="number" min="10" max="32" value="16"></div>
+          <div class="form-field"><label for="settingNewsSize">حجم نصوص الأخبار (px)</label><input id="settingNewsSize" type="number" min="10" max="32" value="15"></div>
+          <div class="form-field"><label for="settingAuthorSize">حجم اسم صاحب المادة (px)</label><input id="settingAuthorSize" type="number" min="10" max="28" value="13"></div>
+          <div class="form-field"><label for="settingAuthorColor">لون اسم صاحب المادة</label><input id="settingAuthorColor" type="color" value="#68716b"></div>
+        </div><div class="modal-actions"><button class="primary-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button></div><p class="notice" id="settingsNotice" role="status"></p></form></div>
       </section>
 
       <section class="view hidden" id="mediaView">
