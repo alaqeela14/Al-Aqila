@@ -1520,3 +1520,107 @@ body.content-view .header-center{
 
 /* Admin-controlled dimensions of the "من كلام المعصوم" card */
 .quote-card{padding:var(--quote-card-padding,12px) 20px}
+
+
+/* Mobile side drawer — right aligned, compact and scrollable */
+@media(max-width:900px){
+  .nav-wrap{position:static!important}
+  #mainNav.main-nav{
+    position:fixed!important;
+    top:0!important;right:0!important;bottom:0!important;left:auto!important;
+    width:82vw!important;max-width:320px!important;min-width:0!important;
+    height:100vh!important;height:100dvh!important;
+    min-height:100vh!important;max-height:none!important;
+    box-sizing:border-box!important;
+    margin:0!important;border:0!important;border-radius:0!important;
+    padding:68px 0 calc(30px + env(safe-area-inset-bottom,0px))!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    gap:0!important;direction:rtl!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+    background:#182422!important;color:#fff!important;
+    box-shadow:-14px 0 36px rgba(0,0,0,.3)!important;
+    z-index:1002!important;
+    transform:translateX(105%)!important;visibility:hidden!important;
+    transition:transform .28s ease,visibility .28s ease!important;
+  }
+  #mainNav.main-nav.open{
+    display:flex!important;transform:translateX(0)!important;visibility:visible!important;
+  }
+  #mainNav .drawer-close{
+    position:absolute!important;top:10px!important;right:14px!important;left:auto!important;
+    z-index:4!important;width:40px!important;height:40px!important;
+    display:grid!important;place-items:center!important;
+    margin:0!important;padding:0!important;flex:0 0 40px!important;
+    border:1px solid rgba(255,255,255,.18)!important;border-radius:9px!important;
+    background:rgba(255,255,255,.07)!important;color:#fff!important;
+    font-size:19px!important;line-height:1!important;
+  }
+  #mainNav .nav-link,
+  #mainNav .nav-parent,
+  #mainNav .nav-child{
+    position:relative!important;
+    display:flex!important;align-items:center!important;
+    justify-content:flex-start!important;
+    direction:rtl!important;text-align:right!important;
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;min-height:43px!important;
+    flex:0 0 auto!important;
+    margin:0!important;padding:11px 20px!important;
+    gap:10px!important;
+    color:#fff!important;font-size:14px!important;font-weight:500!important;
+    line-height:1.45!important;text-decoration:none!important;
+    white-space:normal!important;
+    border:0!important;border-bottom:1px solid rgba(255,255,255,.055)!important;
+    border-radius:0!important;background:transparent!important;
+  }
+  #mainNav .nav-link::before,
+  #mainNav .nav-parent::before,
+  #mainNav .nav-child::before{
+    content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:17px;min-width:17px;height:20px;
+    color:rgba(255,255,255,.78);font-size:14px;
+  }
+  #mainNav .nav-link[data-target="page-home"]::before{content:"\f015"}
+  #mainNav .nav-link[data-target="page-tafsir"]::before{content:"\f02d"}
+  #mainNav .nav-link[data-target="page-noor-week"]::before{content:"\f005"}
+  #mainNav .nav-link[data-target="page-duas"]::before{content:"\f молит"}
+  #mainNav .nav-link[data-target="page-lectures"]::before{content:"\f51c"}
+  #mainNav .nav-link[data-target="page-news"]::before{content:"\f1ea"}
+  #mainNav .nav-link[data-target="page-articles"]::before{content:"\f15c"}
+  #mainNav .nav-link[data-target="page-books"]::before,
+  #mainNav .nav-link[data-target="page-audio-library"]::before{content:"\f02d"}
+  #mainNav .nav-link[data-target="page-fatwa"]::before{content:"\f059"}
+  #mainNav .nav-link[data-target="page-visuals"]::before{content:"\f03d"}
+  #mainNav .nav-link[data-target="page-audios"]::before{content:"\f音"}
+  #mainNav .nav-link[data-target="page-wasaya"]::before{content:"\f15c"}
+  #mainNav .nav-link[data-target="page-cultural-projects"]::before,
+  #mainNav .nav-link[data-target="page-charity-projects"]::before{content:"\f0c0"}
+  #mainNav .nav-link[data-target="page-archive"]::before{content:"\f187"}
+  #mainNav .nav-link[data-target="page-about"]::before{content:"\f05a"}
+  #mainNav .nav-link[data-target="page-contact"]::before{content:"\f0e0"}
+  #mainNav .nav-link.active{background:rgba(255,255,255,.075)!important;color:#fff!important}
+  #mainNav .nav-group{display:block!important;width:100%!important;flex:0 0 auto!important}
+  #mainNav .nav-parent{justify-content:flex-start!important;padding-left:20px!important}
+  #mainNav .nav-parent>i{margin-right:auto!important;margin-left:0!important;color:rgba(255,255,255,.65)!important}
+  #mainNav .nav-dropdown{
+    position:static!important;display:none;min-width:0!important;width:100%!important;
+    box-sizing:border-box!important;margin:0!important;padding:3px 0 5px!important;
+    border:0!important;border-right:2px solid rgba(255,255,255,.16)!important;
+    border-radius:0!important;background:rgba(0,0,0,.12)!important;box-shadow:none!important;
+  }
+  #mainNav .nav-group.open .nav-dropdown{display:grid!important}
+  #mainNav .nav-dropdown .nav-child{min-height:38px!important;padding:9px 30px!important;font-size:13px!important}
+  body.nav-drawer-open{overflow:hidden!important;touch-action:none!important}
+  body.nav-drawer-open::before{
+    content:"";position:fixed;inset:0;z-index:1001;
+    background:rgba(0,0,0,.5)!important;
+  }
+  .menu-toggle{position:relative;z-index:1003!important}
+}
+@media(max-width:900px) and (max-height:520px){
+  #mainNav.main-nav{padding-top:62px!important}
+  #mainNav .nav-link,#mainNav .nav-parent{min-height:38px!important;padding-top:8px!important;padding-bottom:8px!important}
+}
