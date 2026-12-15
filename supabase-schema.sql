@@ -13,7 +13,7 @@ create table if not exists public.admin_users (
 
 create table if not exists public.site_content (
   id uuid primary key default gen_random_uuid(),
-  section text not null check (section in ('news','books','articles','lectures','projects','activities','series','topics','quote')),
+  section text not null check (section in ('news','books','articles','lectures','projects','activities','series','topics','quote','charity_orphan','charity_food','charity_meat','charity_winter','audios','audio_tafsir','noor_week','duas','audio_general')),
   title text not null,
   summary text not null default '',
   body text not null default '',
