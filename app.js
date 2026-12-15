@@ -1406,7 +1406,7 @@ async function loadManagedSiteContent(){
       const kicker=document.querySelector(".quote-kicker");
       const text=document.querySelector(".quote-card blockquote");
       const source=document.querySelector(".quote-source");
-      const styleMatch=String(quote.summary||"").match(/\[\[quote-style:font=(\d+);width=(\d+)\]\]/);
+      const styleMatch=String(quote.summary||"").match(/\[\[quote-style:font=(\d+);width=(\d+)(?:;padding=(\d+))?\]\]/);
       const cleanSource=String(quote.summary||"").replace(/\s*\[\[quote-style:[^\]]+\]\]/,"").trim();
       if(kicker) kicker.textContent=quote.body||"من كلام المعصوم عليه السلام";
       if(text) text.textContent=quote.title||"";
@@ -1416,6 +1416,7 @@ async function loadManagedSiteContent(){
         if(card){
           card.style.setProperty("--quote-font-size",styleMatch[1]+"px");
           card.style.setProperty("--quote-card-width",styleMatch[2]+"%");
+          card.style.setProperty("--quote-card-padding",(styleMatch[3]||12)+"px");
           card.style.width=styleMatch[2]+"%";
           card.style.marginInline="auto";
         }
