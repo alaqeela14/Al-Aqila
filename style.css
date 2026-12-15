@@ -1591,7 +1591,7 @@ body.content-view .header-center{
   }
   #mainNav .nav-group.open .nav-dropdown{display:grid!important}
   #mainNav .nav-dropdown .nav-child{min-height:38px!important;padding:9px 30px!important;font-size:13px!important}
-  body.nav-drawer-open{overflow:hidden!important}
+  body.nav-drawer-open{overflow:hidden!important;touch-action:auto!important}
   body.nav-drawer-open::before{content:"";position:fixed;inset:0;z-index:1001;pointer-events:none!important;background:rgba(0,0,0,.5)!important}
   #mainNav,#mainNav *{pointer-events:auto!important}
   #mainNav{touch-action:pan-y!important}
