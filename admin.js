@@ -110,10 +110,10 @@
     $("#contentForm").reset();$("#itemId").value=item?.id||"";$("#editorHeading").textContent=item?"تعديل المادة":"إضافة مادة جديدة";
     $("#itemTitle").value=item?.title||(currentSection==="quote"?"«قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ»":"");$("#itemSection").value=item?.section||currentSection;$("#itemDate").value=item?.item_date||"";
     const savedQuoteSummary=String(item?.summary||"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81");
-    const quoteStyle=savedQuoteSummary.match(/\[\[quote-style:font=(\d+);width=(\d+)\]\]/);
+    const quoteStyle=savedQuoteSummary.match(/\[\[quote-style:font=(\d+);width=(\d+)(?:;padding=(\d+))?\]\]/);
     $("#itemSummary").value=savedQuoteSummary.replace(/\s*\[\[quote-style:[^\]]+\]\]/,"").trim()||(currentSection==="quote"?"أمير المؤمنين الإمام علي عليه السلام — نهج البلاغة، الحكمة 81":"");
-    $("#quoteFontSize").value=quoteStyle?.[1]||25;$("#quoteCardWidth").value=quoteStyle?.[2]||100;
-    $("#quoteFontValue").textContent=$("#quoteFontSize").value;$("#quoteWidthValue").textContent=$("#quoteCardWidth").value;
+    $("#quoteFontSize").value=quoteStyle?.[1]||25;$("#quoteCardWidth").value=quoteStyle?.[2]||100;$("#quoteCardPadding").value=quoteStyle?.[3]||12;
+    $("#quoteFontValue").textContent=$("#quoteFontSize").value;$("#quoteWidthValue").textContent=$("#quoteCardWidth").value;$("#quotePaddingValue").textContent=$("#quoteCardPadding").value;
     $("#itemBody").value=item?.body||(currentSection==="quote"?"من كلام المعصوم عليه السلام":"");$("#itemMedia").value=item?.media_url||"";
     let bookMeta={};if(item?.section==="books"){try{bookMeta=JSON.parse(item.body||"{}")}catch{}}
     $("#bookAuthor").value=bookMeta.author||"";$("#bookCategory").value=bookMeta.category||"";$("#bookDesc").value=item?.summary||"";
@@ -130,7 +130,7 @@
     e.preventDefault();const id=$("#itemId").value;
     const selectedMedia=$("#itemMediaFile").files[0];
     const isBook=$("#itemSection").value==="books";
-    const quoteSummary=$("#itemSummary").value.trim()+( $("#itemSection").value==="quote" ? "\n[[quote-style:font="+$("#quoteFontSize").value+";width="+$("#quoteCardWidth").value+"]]" : "");
+    const quoteSummary=$("#itemSummary").value.trim()+( $("#itemSection").value==="quote" ? "\n[[quote-style:font="+$("#quoteFontSize").value+";width="+$("#quoteCardWidth").value+";padding="+$("#quoteCardPadding").value+"]]" : "");
     const payload={title:$("#itemTitle").value.trim(),section:$("#itemSection").value,item_date:$("#itemDate").value||null,summary:isBook?$("#bookDesc").value.trim():quoteSummary,body:isBook?JSON.stringify({author:$("#bookAuthor").value.trim(),category:$("#bookCategory").value.trim()}):$("#itemBody").value.trim(),media_url:$("#itemMedia").value.trim(),sort_order:Number($("#itemSort").value)||0,published:$("#itemPublished").checked};
     if(!payload.title){note("#editorNotice","يرجى كتابة عنوان المادة.");return;}
     const btn=$("#saveItemBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ...";
@@ -221,6 +221,7 @@
     $("#contentForm").addEventListener("submit",saveItem);$("#itemSection").addEventListener("change",updateEditorLabels);$("#contentSearch").addEventListener("input",renderRows);$("#statusFilter").addEventListener("change",renderRows);
     $("#quoteFontSize").addEventListener("input",e=>$("#quoteFontValue").textContent=e.target.value);
     $("#quoteCardWidth").addEventListener("input",e=>$("#quoteWidthValue").textContent=e.target.value);
+    $("#quoteCardPadding").addEventListener("input",e=>$("#quotePaddingValue").textContent=e.target.value);
     $("#contentRows").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit)openEditor(allRecords.find(x=>x.id===edit.dataset.edit));if(del)deleteItem(del.dataset.delete);});
     $("#mediaFile").addEventListener("change",e=>uploadFile(e.target.files[0]));
     $("#navigationForm").addEventListener("submit",saveNavigationItem);
