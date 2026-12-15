@@ -1029,7 +1029,7 @@ html.dark-mode .toast{background:var(--gold);color:var(--green-950)}
   box-shadow:0 3px 12px rgba(0,0,0,.12)!important;
 }
 .marquee::before{
-  content:"دعاء اليوم";
+  content:"آخر المستجدات";
   position:absolute;
   z-index:2;
   inset-block:0;
