@@ -1627,3 +1627,79 @@ body.content-view .header-center{
     color:#fff!important;
   }
 }
+
+/* ===== إصلاح عرض الصفحة ومنع التمدد الأفقي ===== */
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden!important;
+}
+html{overflow-x:clip!important}
+*,
+*::before,
+*::after{box-sizing:border-box}
+#main-content{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  margin-inline:auto;
+}
+.container{
+  width:min(1200px,calc(100% - 32px));
+  max-width:100%;
+  margin-inline:auto;
+}
+.page,
+.page.active,
+.section,
+.grid,
+.card,
+.hero,
+.footer-main,
+.footer-grid{
+  min-width:0;
+  max-width:100%;
+}
+
+/* القائمة المتنقلة خارج تدفق الصفحة ولا توسّع عرضها */
+@media(max-width:900px){
+  #mainNav.main-nav{
+    position:fixed!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:auto!important;
+    width:min(320px,82vw)!important;
+    max-width:82vw!important;
+    height:100vh!important;
+    height:100dvh!important;
+    transform:translateX(100%)!important;
+    overflow-x:hidden!important;
+  }
+  #mainNav.main-nav.open{
+    transform:translateX(0)!important;
+  }
+}
+
+/* تخطيط متوازن على الشاشات الكبيرة */
+@media(min-width:901px){
+  #mainNav.main-nav{
+    position:relative!important;
+    inset:auto!important;
+    width:auto!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    transform:none!important;
+    visibility:visible!important;
+    overflow-x:visible!important;
+  }
+  #main-content>.container,
+  #main-content>.page>.container{
+    width:min(1200px,calc(100% - 40px));
+    margin-inline:auto;
+  }
+}
