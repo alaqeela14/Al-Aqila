@@ -1768,3 +1768,19 @@ html{overflow-x:clip!important}
     pointer-events:none!important;
   }
 }
+
+
+/* مسار تنقل موحّد للصفحات الداخلية؛ إلغاء أزرار العودة الكبيرة */
+.page .back-btn{display:none!important}
+.page-breadcrumb{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  margin:0 0 14px;padding:0;
+  color:var(--muted);font-size:11px;line-height:1.8;
+}
+.page-breadcrumb button{
+  border:0;background:transparent;padding:0;color:var(--green-800);
+  font:inherit;cursor:pointer;
+}
+.page-breadcrumb button:hover{color:var(--gold);text-decoration:underline}
+.page-breadcrumb [aria-current="page"]{color:var(--muted);font-weight:700}
+.breadcrumb-separator{color:var(--muted);opacity:.7}
