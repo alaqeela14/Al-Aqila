@@ -1738,3 +1738,33 @@ html{overflow-x:clip!important}
   }
 }
 
+/* إصلاح تمرير القائمة الجانبية على شاشات اللمس */
+@media (max-width:900px){
+  #mainNav.main-nav,
+  #mainNav.main-nav.open{
+    height:100vh!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    min-height:0!important;
+    overflow-x:hidden!important;
+    overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+    align-content:flex-start!important;
+  }
+  #mainNav.main-nav > *,
+  #mainNav.main-nav .nav-group,
+  #mainNav.main-nav .nav-link,
+  #mainNav.main-nav .nav-parent,
+  #mainNav.main-nav .nav-child{
+    flex-shrink:0!important;
+  }
+  body.nav-drawer-open{
+    overflow:hidden!important;
+    touch-action:auto!important;
+  }
+  body.nav-drawer-open::before{
+    pointer-events:none!important;
+  }
+}
