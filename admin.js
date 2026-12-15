@@ -3,7 +3,7 @@
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_") && window.supabase;
   const $ = (s) => document.querySelector(s);
-  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",charity_orphan:"كفالة يتيم",charity_food:"مشروع السلة الغذائية",charity_meat:"مشروع اللحوم",charity_winter:"مشروع الكسوة الشتوية",audios:"المكتبة الصوتية",audio_tafsir:"تفسير القرآن - صوتي",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
+  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",charity_orphan:"كفالة يتيم",charity_food:"مشروع السلة الغذائية",charity_meat:"مشروع اللحوم",charity_winter:"مشروع الكسوة الشتوية",audios:"المكتبة الصوتية",audio_general:"قسم الصوتيات",audio_tafsir:"تفسير القرآن - صوتي",noor_week:"نور الأسبوع",duas:"أدعية وزيارات",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
   let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null, navigationItems = [];
   const show = (el, yes) => el.classList.toggle("hidden", !yes);
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
