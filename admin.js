@@ -3,7 +3,7 @@
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = cfg.url && cfg.anonKey && !cfg.url.includes("YOUR_") && !cfg.anonKey.includes("YOUR_") && window.supabase;
   const $ = (s) => document.querySelector(s);
-  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
+  const labels = {news:"الأخبار والنشاطات",books:"مكتبة المؤسسة",articles:"بحوث ومقالات",lectures:"الدروس والمحاضرات",projects:"المشاريع",charity_orphan:"كفالة يتيم",charity_food:"مشروع السلة الغذائية",charity_meat:"مشروع اللحوم",charity_winter:"مشروع الكسوة الشتوية",audios:"المكتبة الصوتية",audio_tafsir:"تفسير القرآن - صوتي",activities:"الأنشطة",series:"السلاسل",topics:"الموضوعات",quote:"كلام المعصوم عليه السلام"};
   let client = null, currentSection = "news", records = [], allRecords = [], currentUser = null, navigationItems = [];
   const show = (el, yes) => el.classList.toggle("hidden", !yes);
   const note = (id, message, error = true) => { const el=$(id); if(el){el.textContent=message;el.style.color=error?"#a33b36":"#287346";} };
@@ -23,7 +23,7 @@
     return data;
   }
 
-  const pageNames={"page-home":"الرئيسية","page-tafsir":"تفسير القرآن الكريم","page-noor-week":"نور الأسبوع","page-duas":"أدعية وزيارات","page-lectures":"الدروس والمحاضرات","page-news":"أخبار ونشاطات","page-articles":"بحوث ومقالات","page-books":"مكتبة المؤسسة","page-fatwa":"استفتاء","page-visuals":"قسم المرئيات","page-audios":"قسم الصوتيات","page-wasaya":"وصايا","page-cultural-projects":"المشاريع الثقافية","page-charity-projects":"المشاريع الخيرية","page-archive":"الأرشيف","page-about":"عن المؤسسة","page-contact":"تواصل معنا","page-useful":"مواقع مفيدة","page-tafsir-series":"سلسلة تفسير القرآن","page-taqreeb":"تقريب القرآن","page-surahs":"السور","page-lectures-list":"قائمة المحاضرات","page-lessons-main":"الدروس","page-lessons-grid":"مواد الدروس","page-fikra-series":"سلسلة نحو التغيير","page-opportunities":"الفرص","page-school-life":"الحياة المدرسية","page-islamic-virtue":"الفضائل الإسلامية"};
+  const pageNames={"page-home":"الرئيسية","page-tafsir":"تفسير القرآن الكريم","page-noor-week":"نور الأسبوع","page-duas":"أدعية وزيارات","page-lectures":"الدروس والمحاضرات","page-news":"أخبار ونشاطات","page-articles":"بحوث ومقالات","page-books":"مكتبة المؤسسة","page-fatwa":"استفتاء","page-visuals":"قسم المرئيات","page-audios":"قسم الصوتيات","page-wasaya":"وصايا","page-cultural-projects":"المشاريع الثقافية","page-charity-projects":"المشاريع الخيرية","page-orphan-sponsorship":"كفالة يتيم","page-food-basket":"مشروع السلة الغذائية","page-meat-project":"مشروع اللحوم","page-winter-clothing":"مشروع الكسوة الشتوية","page-audio-library":"المكتبة الصوتية","page-audio-tafsir":"تفسير القرآن - صوتي","page-archive":"الأرشيف","page-about":"عن المؤسسة","page-contact":"تواصل معنا","page-useful":"مواقع مفيدة","page-tafsir-series":"سلسلة تفسير القرآن","page-taqreeb":"تقريب القرآن","page-surahs":"السور","page-lectures-list":"قائمة المحاضرات","page-lessons-main":"الدروس","page-lessons-grid":"مواد الدروس","page-fikra-series":"سلسلة نحو التغيير","page-opportunities":"الفرص","page-school-life":"الحياة المدرسية","page-islamic-virtue":"الفضائل الإسلامية"};
   async function loadNavigation(){
     const {data,error}=await client.from("navigation_items").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
     if(error)throw error;
