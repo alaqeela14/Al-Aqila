@@ -1455,3 +1455,68 @@ body.content-view .header-center{
   .main-nav{padding-top:66px!important;padding-bottom:16px!important}
   .main-nav .nav-link{min-height:38px!important;padding:8px 12px!important}
 }
+
+
+/* Mobile drawer refinement: full-screen panel with consistent link alignment */
+@media(max-width:900px){
+  .main-nav{
+    position:fixed!important;
+    top:0!important;right:0!important;bottom:0!important;left:0!important;
+    width:100vw!important;max-width:none!important;
+    height:100vh!important;height:100dvh!important;
+    min-height:100vh!important;max-height:none!important;
+    box-sizing:border-box!important;
+    margin:0!important;border:0!important;border-radius:0!important;
+    padding:76px 22px 28px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    gap:7px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    background:#102d20!important;
+    box-shadow:none!important;
+    z-index:1002!important;
+    transform:translateX(105%)!important;
+    visibility:hidden!important;
+  }
+  .main-nav.open{
+    display:flex!important;transform:translateX(0)!important;visibility:visible!important;
+  }
+  .main-nav .drawer-close{
+    position:fixed!important;top:12px!important;right:14px!important;left:auto!important;
+    z-index:1005!important;width:42px!important;height:42px!important;
+    display:grid!important;place-items:center!important;
+    margin:0!important;padding:0!important;
+    border:1px solid rgba(255,255,255,.28)!important;border-radius:10px!important;
+    background:#1d4935!important;color:#fff!important;font-size:20px!important;
+  }
+  .main-nav .nav-link,.main-nav .nav-group{
+    display:flex!important;align-items:center!important;
+    flex:0 0 auto!important;width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  .main-nav .nav-link{
+    min-height:46px!important;padding:12px 16px!important;
+    margin:0!important;text-align:right!important;
+    justify-content:flex-start!important;
+    white-space:normal!important;
+    border:0!important;border-bottom:1px solid rgba(255,255,255,.10)!important;
+    border-radius:8px!important;
+    font-size:15px!important;line-height:1.5!important;
+  }
+  .main-nav .nav-group{display:block!important}
+  .main-nav .nav-dropdown{width:100%!important;box-sizing:border-box!important}
+  body.nav-drawer-open{overflow:hidden!important;touch-action:none!important}
+  body.nav-drawer-open::before{
+    content:"";position:fixed;inset:0;z-index:1001;
+    background:rgba(0,0,0,.62)!important;
+  }
+  .menu-toggle{position:relative;z-index:1003!important}
+}
+@media(max-width:900px) and (max-height:520px){
+  .main-nav{padding-top:66px!important;padding-bottom:16px!important}
+  .main-nav .nav-link{min-height:38px!important;padding:8px 16px!important}
+}
+
+/* Admin-controlled dimensions of the "من كلام المعصوم" card */
+.quote-card{padding:var(--quote-card-padding,12px) 20px}
