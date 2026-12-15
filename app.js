@@ -543,7 +543,9 @@ function toggleMenu(force){
   if(!nav || !btn) return;
   const open = typeof force === "boolean" ? force : !nav.classList.contains("open");
   nav.classList.toggle("open", open);
+  document.body.classList.toggle("nav-drawer-open", open);
   btn.setAttribute("aria-expanded", String(open));
+  btn.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
   const icon = btn.querySelector("i");
   if(icon) icon.className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
 }
@@ -1157,6 +1159,7 @@ document.addEventListener("click", e => {
     e.preventDefault();
     navigateTo(targetBtn.dataset.target, {type: targetBtn.dataset.type});
     closeSearch();
+    if(targetBtn.closest("#mainNav")) toggleMenu(false);
     return;
   }
 
@@ -1401,9 +1404,20 @@ async function loadManagedSiteContent(){
       const kicker=document.querySelector(".quote-kicker");
       const text=document.querySelector(".quote-card blockquote");
       const source=document.querySelector(".quote-source");
+      const styleMatch=String(quote.summary||"").match(/\\[\\[quote-style:font=(\\d+);width=(\\d+)\\]\\]/);
+      const cleanSource=String(quote.summary||"").replace(/\\s*\\[\\[quote-style:[^\\]]+\\]\\]/,"").trim();
       if(kicker) kicker.textContent=quote.body||"من كلام المعصوم عليه السلام";
       if(text) text.textContent=quote.title||"";
-      if(source) source.textContent=quote.summary||"";
+      if(source) source.textContent=cleanSource;
+      if(styleMatch){
+        const card=document.querySelector(".quote-card");
+        if(card){
+          card.style.setProperty("--quote-font-size",styleMatch[1]+"px");
+          card.style.setProperty("--quote-card-width",styleMatch[2]+"%");
+          card.style.width=styleMatch[2]+"%";
+          card.style.marginInline="auto";
+        }
+      }
     }
     const managedLists = [
       ["charity_orphan","orphanSponsorshipItems"],["charity_food","foodBasketItems"],
