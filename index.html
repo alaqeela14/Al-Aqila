@@ -70,6 +70,7 @@
           <button class="nav-link" type="button" data-target="page-news">أخبار ونشاطات</button>
           <button class="nav-link" type="button" data-target="page-articles">بحوث ومقالات</button>
           <button class="nav-link" type="button" data-target="page-books">مكتبة المؤسسة</button>
+          <button class="nav-link" type="button" data-target="page-audio-library">المكتبة الصوتية</button>
           <button class="nav-link" type="button" data-target="page-fatwa">استفتاء</button>
           <button class="nav-link" type="button" data-target="page-visuals">قسم المرئيات</button>
           <button class="nav-link" type="button" data-target="page-audios">قسم الصوتيات</button>
@@ -614,12 +615,79 @@
       <div class="container">
         <button class="back-btn" type="button" data-back="page-home"><i class="fa-solid fa-arrow-right"></i><span>العودة للرئيسية</span></button>
         <div class="card page-card">
-          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-hand-holding-heart"></i><span>المشاريع الخيرية</span></h2><div class="section-subtitle">مبادرات إنسانية وخدمية قابلة للإضافة والتحديث</div></div></div>
-          <div class="feature-grid">
-            <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-basket-shopping"></i></div><h3>السلال والمساعدات</h3><p>تنظيم المساعدات العينية ودعم الأسر المحتاجة.</p></article>
-            <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-kit-medical"></i></div><h3>الرعاية الصحية</h3><p>مبادرات صحية ومساهمات علاجية وفق برامج المؤسسة.</p></article>
-            <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div><h3>الدعم التعليمي</h3><p>مساندة الطلاب والبرامج التعليمية للفئات المستحقة.</p></article>
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-hand-holding-heart"></i><span>المشاريع الخيرية</span></h2><div class="section-subtitle">برامج المؤسسة في رعاية المحتاجين وخدمة الأسر المتعففة</div></div></div>
+          <div class="choice-grid">
+            <button class="choice" type="button" data-target="page-orphan-sponsorship"><div class="choice-icon"><i class="fa-solid fa-child-reaching"></i></div><h3>كفالة يتيم</h3><p>رعاية الأيتام ومتابعة احتياجاتهم</p></button>
+            <button class="choice" type="button" data-target="page-food-basket"><div class="choice-icon"><i class="fa-solid fa-basket-shopping"></i></div><h3>مشروع السلة الغذائية</h3><p>توفير المواد الغذائية للأسر المستحقة</p></button>
+            <button class="choice" type="button" data-target="page-meat-project"><div class="choice-icon"><i class="fa-solid fa-drumstick-bite"></i></div><h3>مشروع اللحوم</h3><p>توزيع اللحوم على الأسر المحتاجة</p></button>
+            <button class="choice" type="button" data-target="page-winter-clothing"><div class="choice-icon"><i class="fa-solid fa-shirt"></i></div><h3>مشروع الكسوة الشتوية</h3><p>تأمين الملابس الشتوية للمحتاجين</p></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-orphan-sponsorship" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-charity-projects"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المشاريع الخيرية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-child-reaching"></i><span>كفالة يتيم</span></h2><div class="section-subtitle">رعاية الأيتام ومتابعة شؤونهم واحتياجاتهم</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="orphanSponsorshipItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-food-basket" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-charity-projects"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المشاريع الخيرية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-basket-shopping"></i><span>مشروع السلة الغذائية</span></h2><div class="section-subtitle">تقديم السلال الغذائية للأسر المتعففة</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="foodBasketItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-meat-project" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-charity-projects"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المشاريع الخيرية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-drumstick-bite"></i><span>مشروع اللحوم</span></h2><div class="section-subtitle">مبادرات توزيع اللحوم على الأسر المستحقة</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="meatProjectItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-winter-clothing" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-charity-projects"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المشاريع الخيرية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-shirt"></i><span>مشروع الكسوة الشتوية</span></h2><div class="section-subtitle">توفير الكسوة والملابس الشتوية للمحتاجين</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="winterClothingItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-audio-library" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-home"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المشاريع الخيرية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-headphones"></i><span>المكتبة الصوتية</span></h2><div class="section-subtitle">مكتبة للاستماع إلى المواد والدروس الصوتية</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="audioLibraryItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-audio-tafsir" class="page">
+      <div class="container">
+        <button class="back-btn" type="button" data-back="page-audio-library"><i class="fa-solid fa-arrow-right"></i><span>العودة إلى المكتبة الصوتية</span></button>
+        <div class="card page-card">
+          <div class="section-head"><div><h2 class="section-title"><i class="fa-solid fa-book-quran"></i><span>تفسير القرآن</span></h2><div class="section-subtitle">التسجيلات الصوتية لتفسير القرآن الكريم</div></div></div>
+          <div class="notice">تُضاف تفاصيل هذا المشروع وأخباره من لوحة التحكم، وتظهر المواد المنشورة هنا.</div>
+          <div class="item-list" id="audioTafsirItems"><div class="empty">لا توجد مواد منشورة في هذا القسم حالياً.</div></div>
         </div>
       </div>
     </section>
