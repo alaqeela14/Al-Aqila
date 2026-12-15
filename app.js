@@ -1396,7 +1396,7 @@ async function loadManagedSiteContent(){
       .order("created_at",{ascending:false});
     if(error) throw error;
     const {data:menuItems,error:menuError}=await client.from("navigation_items").select("id,title,target,parent_id,sort_order,is_visible").eq("is_visible",true).order("sort_order",{ascending:true});
-    if(!menuError)renderManagedNavigation(menuItems||[]);
+    if(!menuError && Array.isArray(menuItems) && menuItems.length)renderManagedNavigation(menuItems);
     const grouped = {};
     (data||[]).forEach(item => (grouped[item.section] ||= []).push(item));
     if(grouped.quote?.length){
