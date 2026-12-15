@@ -1598,3 +1598,31 @@ body.content-view .header-center{
   #mainNav.main-nav{padding-top:62px!important}
   #mainNav .nav-link,#mainNav .nav-parent{min-height:38px!important;padding-top:8px!important;padding-bottom:8px!important}
 }
+
+/* Final mobile drawer refinements: smaller close button at top-left and pure-white links */
+@media(max-width:900px){
+  #mainNav .drawer-close{
+    top:10px!important;left:12px!important;right:auto!important;
+    width:32px!important;height:32px!important;min-width:32px!important;
+    flex:0 0 32px!important;font-size:15px!important;line-height:1!important;
+    border-radius:7px!important;
+  }
+  #mainNav .nav-link,
+  #mainNav .nav-parent,
+  #mainNav .nav-child,
+  #mainNav .nav-link:visited,
+  #mainNav .nav-parent:visited,
+  #mainNav .nav-child:visited,
+  #mainNav .nav-link:hover,
+  #mainNav .nav-parent:hover,
+  #mainNav .nav-child:hover,
+  #mainNav .nav-link.active{
+    color:#fff!important;
+  }
+  #mainNav .nav-link::before,
+  #mainNav .nav-parent::before,
+  #mainNav .nav-child::before,
+  #mainNav .nav-parent>i{
+    color:#fff!important;
+  }
+}
