@@ -1787,3 +1787,31 @@ html{overflow-x:clip!important}
 
 /* منع تكرار مسار التنقل القديم في تفاصيل الأخبار */
 .news-detail-top .news-breadcrumb{display:none!important}
+
+
+/* إعادة توازن تذييل الموقع بعد حذف الروابط السريعة */
+.footer-main{padding:18px 0!important}
+.footer-grid{grid-template-columns:minmax(0,1.5fr) minmax(180px,.7fr)!important;align-items:center!important;gap:18px!important}
+.footer-brand h3{font-size:21px!important;line-height:1.35!important}
+.footer-brand p{font-size:11px!important;line-height:1.75!important;margin:5px 0 0!important}
+.footer-grid>div:last-child{text-align:center!important}
+.footer-grid>div:last-child .socials{justify-content:center!important}
+.footer-title{font-size:12px!important;margin-bottom:8px!important}
+.footer-grid .socials{gap:7px!important}
+.footer-grid .socials a{width:32px!important;height:32px!important}
+.footer-grid .socials a i{font-size:14px!important}
+.footer-artwork{padding:7px 0!important;min-height:0!important}
+.footer-artwork img{display:block;width:min(42%,420px)!important;max-width:420px!important;height:auto!important;margin:0 auto!important}
+.footer-bottom{padding:9px 0!important;font-size:10px!important;line-height:1.5!important}
+@media(max-width:680px){
+ .footer-main{padding:13px 0!important}
+ .footer-grid{grid-template-columns:1fr!important;gap:12px!important;text-align:center!important}
+ .footer-brand h3{font-size:19px!important}
+ .footer-brand p{font-size:10px!important;line-height:1.65!important;max-width:100%!important}
+ .footer-title{font-size:11px!important;margin-bottom:6px!important}
+ .footer-grid .socials{gap:7px!important}
+ .footer-grid .socials a{width:30px!important;height:30px!important}
+ .footer-artwork{padding:5px 0!important}
+ .footer-artwork img{width:min(58%,300px)!important;max-width:300px!important}
+ .footer-bottom{padding:7px 0!important;font-size:9px!important}
+}
