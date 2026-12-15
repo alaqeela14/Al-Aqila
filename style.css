@@ -1566,7 +1566,7 @@ body.content-view .header-center{
   #mainNav .nav-link[data-target="page-home"]::before{content:"\f015"}
   #mainNav .nav-link[data-target="page-tafsir"]::before{content:"\f02d"}
   #mainNav .nav-link[data-target="page-noor-week"]::before{content:"\f005"}
-  #mainNav .nav-link[data-target="page-duas"]::before{content:"\f prayer"}
+  #mainNav .nav-link[data-target="page-duas"]::before{content:"\\f004"}
   #mainNav .nav-link[data-target="page-lectures"]::before{content:"\f51c"}
   #mainNav .nav-link[data-target="page-news"]::before{content:"\f1ea"}
   #mainNav .nav-link[data-target="page-articles"]::before{content:"\f15c"}
