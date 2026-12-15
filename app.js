@@ -1300,8 +1300,8 @@ document.addEventListener("keydown", e => {
 /* ===== الوضع الليلي (يحترم تفضيل النظام) ===== */
 function initTheme(){
   const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const isDarkInitial = saved === "dark" || (saved === null && prefersDark);
+  // الوضع الافتراضي للزائر الجديد هو النهار؛ يُحترم الاختيار المحفوظ فقط.
+  const isDarkInitial = saved === "dark";
 
   const btn = $("#themeToggle");
   if(isDarkInitial){
