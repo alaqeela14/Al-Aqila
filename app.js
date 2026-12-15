@@ -1404,8 +1404,8 @@ async function loadManagedSiteContent(){
       const kicker=document.querySelector(".quote-kicker");
       const text=document.querySelector(".quote-card blockquote");
       const source=document.querySelector(".quote-source");
-      const styleMatch=String(quote.summary||"").match(/\\[\\[quote-style:font=(\\d+);width=(\\d+)\\]\\]/);
-      const cleanSource=String(quote.summary||"").replace(/\\s*\\[\\[quote-style:[^\\]]+\\]\\]/,"").trim();
+      const styleMatch=String(quote.summary||"").match(/\[\[quote-style:font=(\d+);width=(\d+)\]\]/);
+      const cleanSource=String(quote.summary||"").replace(/\s*\[\[quote-style:[^\]]+\]\]/,"").trim();
       if(kicker) kicker.textContent=quote.body||"من كلام المعصوم عليه السلام";
       if(text) text.textContent=quote.title||"";
       if(source) source.textContent=cleanSource;
