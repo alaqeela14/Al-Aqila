@@ -1904,3 +1904,71 @@ html{overflow-x:clip!important}
   .header-main .header-actions #searchOpen,
   .header-main .header-actions #themeToggle{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
 }
+
+
+/* الترتيب النهائي لقائمة الهاتف: شريط إغلاق ثابت وتعتيم وروابط واضحة */
+@media (max-width:900px){
+  #mainNav.main-nav{
+    padding-top:66px!important;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    background:#182422!important;
+  }
+  /* شريط علوي ثابت داخل القائمة */
+  #mainNav.main-nav::before{
+    content:"";
+    position:fixed!important;
+    top:0!important;
+    right:0!important;
+    width:min(320px,82vw)!important;
+    height:58px!important;
+    background:#102d20!important;
+    border-bottom:1px solid rgba(255,255,255,.12)!important;
+    box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
+    z-index:3!important;
+    pointer-events:none!important;
+  }
+  #mainNav .drawer-close{
+    display:grid!important;
+    position:fixed!important;
+    top:8px!important;
+    right:12px!important;
+    left:auto!important;
+    z-index:5!important;
+    width:40px!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    place-items:center!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+    border-radius:9px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:#fff!important;
+    font-size:19px!important;
+    line-height:1!important;
+  }
+  #mainNav .drawer-close i{
+    display:block!important;
+    color:#fff!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  #mainNav .nav-link,
+  #mainNav .nav-parent,
+  #mainNav .nav-child,
+  #mainNav .nav-link:visited,
+  #mainNav .nav-parent:visited,
+  #mainNav .nav-child:visited{
+    color:#ffffff!important;
+    font-size:13px!important;
+    line-height:1.45!important;
+  }
+  #mainNav .nav-dropdown .nav-child{font-size:12px!important}
+  body.nav-drawer-open::before{
+    background:rgba(0,0,0,.6)!important;
+    pointer-events:none!important;
+  }
+}
