@@ -529,6 +529,12 @@ const navFamily = {
   "page-wasaya": "page-wasaya",
   "page-cultural-projects": "page-cultural-projects",
   "page-charity-projects": "page-charity-projects",
+  "page-orphan-sponsorship": "page-charity-projects",
+  "page-food-basket": "page-charity-projects",
+  "page-meat-project": "page-charity-projects",
+  "page-winter-clothing": "page-charity-projects",
+  "page-audio-library": "page-audio-library",
+  "page-audio-tafsir": "page-audio-library",
   "page-about": "page-about"
 };
 
@@ -1100,7 +1106,13 @@ function searchSite(query){
     {title:"مرئيات", desc:"المحاضرات والدروس في قسم مرئي موحّد", target:"page-visuals"},
     {title:"وصايا", desc:"مختارات نافعة في تزكية النفس وبناء الإنسان", target:"page-wasaya"},
     {title:"المشاريع الثقافية", desc:"مشاريع تخدم المعرفة والوعي وبناء المحتوى", target:"page-cultural-projects"},
-    {title:"المشاريع الخيرية", desc:"مبادرات إنسانية وخدمية قابلة للإضافة والتحديث", target:"page-charity-projects"},
+    {title:"المشاريع الخيرية", desc:"برامج المؤسسة في رعاية المحتاجين", target:"page-charity-projects"},
+    {title:"كفالة يتيم", desc:"رعاية الأيتام ومتابعة احتياجاتهم", target:"page-orphan-sponsorship"},
+    {title:"مشروع السلة الغذائية", desc:"توفير المواد الغذائية للأسر المستحقة", target:"page-food-basket"},
+    {title:"مشروع اللحوم", desc:"توزيع اللحوم على الأسر المحتاجة", target:"page-meat-project"},
+    {title:"مشروع الكسوة الشتوية", desc:"تأمين الملابس الشتوية للمحتاجين", target:"page-winter-clothing"},
+    {title:"المكتبة الصوتية", desc:"مكتبة للاستماع إلى المواد والدروس الصوتية", target:"page-audio-library"},
+    {title:"تفسير القرآن", desc:"التسجيلات الصوتية لتفسير القرآن الكريم", target:"page-audio-tafsir"},
     {title:"عن المؤسسة", desc:"تعريف بالمؤسسة ورسالتها ومجالات عملها", target:"page-about"}
   ];
   const results = pool.filter(x => (x.title + " " + x.desc).toLowerCase().includes(q)).slice(0, 30);
@@ -1393,6 +1405,18 @@ async function loadManagedSiteContent(){
       if(text) text.textContent=quote.title||"";
       if(source) source.textContent=quote.summary||"";
     }
+    const managedLists = [
+      ["charity_orphan","orphanSponsorshipItems"],["charity_food","foodBasketItems"],
+      ["charity_meat","meatProjectItems"],["charity_winter","winterClothingItems"],
+      ["audio_tafsir","audioTafsirItems"],["audios","audioLibraryItems"]
+    ];
+    const escManaged = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    managedLists.forEach(([section,id])=>{
+      const host=document.getElementById(id);
+      if(host && grouped[section]?.length){
+        host.innerHTML=grouped[section].map(item=>'<article class="item-row"><strong>'+escManaged(item.title)+'</strong>'+(item.summary?'<p>'+escManaged(item.summary)+'</p>':'')+(item.media_url?'<a href="'+escManaged(item.media_url)+'" target="_blank" rel="noopener">فتح المادة أو الاستماع إليها</a>':'')+'</article>').join("");
+      }
+    });
     if(grouped.news?.length) DATA.news = grouped.news.map(x=>({title:x.title,date:x.item_date||"",desc:x.summary||"",body:x.body||"",url:x.media_url||""}));
     if(grouped.books?.length) DATA.books = grouped.books.map(x=>{let meta={};try{meta=JSON.parse(x.body||"{}")}catch{}return {title:x.title,desc:x.summary||"",author:meta.author||"",category:meta.category||"",cover:x.media_url||"",pdf:meta.pdf||"",word:meta.word||""};});
     if(grouped.articles?.length) DATA.articles = grouped.articles.map(x=>({title:x.title,author:x.summary||"مؤسسة العقيلة",body:x.body||"",url:x.media_url||""}));
