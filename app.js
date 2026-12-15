@@ -544,6 +544,7 @@ function toggleMenu(force){
   const open = typeof force === "boolean" ? force : !nav.classList.contains("open");
   nav.classList.toggle("open", open);
   document.body.classList.toggle("nav-drawer-open", open);
+  document.body.style.overflow = open ? "hidden" : "";
   btn.setAttribute("aria-expanded", String(open));
   btn.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
   const icon = btn.querySelector("i");
@@ -1125,6 +1126,7 @@ function searchSite(query){
 
 /* ===== معالجة النقرات ===== */
 document.addEventListener("click", e => {
+  if(e.target.closest("[data-menu-close]")){ toggleMenu(false); return; }
   const detailAction = e.target.closest("[data-detail-action]");
   if(detailAction){ handleDetailAction(detailAction.dataset.detailAction); return; }
 
