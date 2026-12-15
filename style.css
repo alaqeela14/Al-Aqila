@@ -1784,3 +1784,6 @@ html{overflow-x:clip!important}
 .page-breadcrumb button:hover{color:var(--gold);text-decoration:underline}
 .page-breadcrumb [aria-current="page"]{color:var(--muted);font-weight:700}
 .breadcrumb-separator{color:var(--muted);opacity:.7}
+
+/* منع تكرار مسار التنقل القديم في تفاصيل الأخبار */
+.news-detail-top .news-breadcrumb{display:none!important}
