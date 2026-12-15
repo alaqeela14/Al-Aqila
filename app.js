@@ -1425,7 +1425,8 @@ async function loadManagedSiteContent(){
     const managedLists = [
       ["charity_orphan","orphanSponsorshipItems"],["charity_food","foodBasketItems"],
       ["charity_meat","meatProjectItems"],["charity_winter","winterClothingItems"],
-      ["audio_tafsir","audioTafsirItems"],["audios","audioLibraryItems"]
+      ["audio_tafsir","audioTafsirItems"],["audios","audioLibraryItems"],
+      ["audio_general","audiosItems"],["noor_week","noorWeekItems"],["duas","duasItems"]
     ];
     const escManaged = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     managedLists.forEach(([section,id])=>{
